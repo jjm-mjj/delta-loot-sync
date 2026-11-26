@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三角洲行动 · 烽火出货周历</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230a0d12'/%3E%3Cpath d='M14 4L24 22H4L14 4Z' stroke='%2322e58b' stroke-width='2.2' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M14 11L18.5 19.5H9.5L14 11Z' fill='%2322e58b' fill-opacity='0.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到周报总览">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M14 3L25 22.5H3L14 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14 10.5L19 19.5H9L14 10.5Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">烽火出货周历</span>
+          <span class="brand-sub">DELTA FORCE · LOOT LOG</span>
+        </div>
+      </div>
+
+      <!-- 中央分段切换器 -->
+      <nav class="segmented-tabs" role="tablist" aria-label="主视图切换">
+        <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="weekly">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 8.5H17M7 2.5V5.5M13 2.5V5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>周报总览</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="daily">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 5.5H16M4 10H16M4 14.5H11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>每日记录</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="career">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 14.5L7.5 10.5L11 13L16.5 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 6.5H16.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>生涯图鉴</span>
+        </button>
+      </nav>
+
+      <!-- 右侧操作组 -->
+      <div class="topbar-actions">
+        <button class="icon-action-btn" type="button" id="btnSyncModal" title="云同步与数据管理" aria-label="云同步与数据管理">
+          <span class="sync-dot" id="syncStatusDot"></span>
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5.5 14.5H14.2C16.0 14.5 17.2 13.2 17.2 11.6C17.2 10.1 16.1 8.9 14.6 8.7C14.1 6.3 12.1 4.6 9.6 4.6C6.9 4.6 4.7 6.7 4.6 9.4C3.5 9.8 2.8 10.8 2.8 12.0C2.8 13.4 4.0 14.5 5.5 14.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <span class="hide-sm">同步</span>
+        </button>
+
+        <button class="btn-secondary" type="button" id="btnExportPoster" title="导出高清战报长图" aria-label="导出高清战报长图">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 14.5V15.5C4 16.05 4.45 16.5 5 16.5H15C15.55 16.5 16 16.05 16 15.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="hide-sm">导出战报</span>
+        </button>
+
+        <button class="btn-primary" type="button" id="btnQuickAdd">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4.5V15.5M4.5 10H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>记一笔</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端底部分段导航 -->
+  <nav class="mobile-tabs" aria-label="移动端视图切换">
+    <button class="mobile-tab-btn active" type="button" data-tab="weekly">周报总览</button>
+    <button class="mobile-tab-btn" type="button" data-tab="daily">每日记录</button>
+    <button class="mobile-tab-btn" type="button" data-tab="career">生涯图鉴</button>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="main-container">
+    <!-- 视图 1：周报总览 -->
+    <section id="viewWeekly" class="view-panel active" aria-label="周报总览"></section>
+
+    <!-- 视图 2：每日记录 -->
+    <section id="viewDaily" class="view-panel" aria-label="每日记录" hidden></section>
+
+    <!-- 视图 3：生涯图鉴 -->
+    <section id="viewCareer" class="view-panel" aria-label="生涯图鉴" hidden></section>
+  </main>
+
+  <!-- 右侧丝滑录入抽屉 -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="recordDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawerTitle" class="drawer-title">记录出货战报</h2>
+        <p id="drawerSubtitle" class="drawer-subtitle">按天记录，自动汇总到对应周报与资产周历</p>
+      </div>
+      <button class="icon-close-btn" type="button" id="btnCloseDrawer" aria-label="关闭抽屉">
+        <svg class="icon-md" viewBox="0 0 20 20" fill="none">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <!-- 表单：日期与收益 -->
+      <div class="form-card">
+        <div class="form-row-3">
+          <label class="field">
+            <span class="field-label">战报日期</span>
+            <input type="date" id="inputDate" class="input-control">
+          </label>
+          <label class="field">
+            <span class="field-label">带出价值 (M)</span>
+            <input type="number" step="0.1" id="inputBringOut" class="input-control mono" placeholder="如 52.9">
+          </label>
+          <label class="field">
+            <span class="field-label">亏损价值 (M)</span>
+            <input type="number" step="0.1" id="inputLoss" class="input-control mono" placeholder="如 14.8">
+          </label>
+        </div>
+
+        <div class="form-row-3 mt-12">
+          <label class="field">
+            <span class="field-label">净收益 (M) · 可微调</span>
+            <input type="number" step="0.1" id="inputNetProfit" class="input-control mono" placeholder="自动计算">
+          </label>
+          <label class="field">
+            <span class="field-label">官方藏品总值 (M·选填)</span>
+            <input type="number" step="0.1" id="inputOfficialLootVal" class="input-control mono" placeholder="如 8.5">
+          </label>
+          <label class="field">
+            <span class="field-label">今日备注（选填）</span>
+            <input type="text" id="inputNote" class="input-control" placeholder="例如：航天蓝室猛攻">
+          </label>
+        </div>
+
+        <details class="combat-collapse">
+          <summary>战斗数据（选填，不填不影响周报）</summary>
+          <div class="combat-grid">
+            <label class="field">
+              <span class="field-label">对局数</span>
+              <input type="number" min="0" id="inputMatches" class="input-control mono" placeholder="0">
+            </label>
+            <label class="field">
+              <span class="field-label">撤离率 (%)</span>
+              <input type="number" min="0" max="100" id="inputExtractRate" class="input-control mono" placeholder="58">
+            </label>
+            <label class="field">
+              <span class="field-label">总击败</span>
+              <input type="number" min="0" id="inputKills" class="input-control mono" placeholder="0">
+            </label>
+            <label class="field">
+              <span class="field-label">本命枪械</span>
+              <input type="text" id="inputWeapon" class="input-control" placeholder="如 G3战斗步枪">
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <!-- 已选藏品列表 -->
+      <div class="selected-section">
+        <div class="section-mini-head">
+          <span class="section-mini-title">已选出货藏品 <em id="selectedBadge" class="mini-badge">0 件</em></span>
+          <button type="button" class="text-btn" id="btnClearSelected">清空已选</button>
+        </div>
+        <div id="selectedItemsList" class="selected-items-list"></div>
+      </div>
+
+      <!-- 极速图鉴选物 -->
+      <div class="picker-section">
+        <div class="section-mini-head">
+          <span class="section-mini-title">极速图鉴选物（点击卡片 +1）</span>
+          <button type="button" class="text-btn accent" id="btnToggleCustomInline">+ 自定义新物品</button>
+        </div>
+
+        <!-- 内联快速新增自定义物品 -->
+        <div id="customItemInline" class="custom-inline-box" hidden>
+          <div class="form-row-3">
+            <label class="field">
+              <span class="field-label">物品名称</span>
+              <input type="text" id="customName" class="input-control" placeholder="如 绝密芯片">
+            </label>
+            <label class="field">
+              <span class="field-label">参考单价 (万)</span>
+              <input type="number" id="customPriceWan" class="input-control mono" placeholder="120" value="100">
+            </label>
+            <label class="field">
+              <span class="field-label">品质等级</span>
+              <select id="customGrade" class="input-control">
+                <option value="7">炫彩 (限定)</option>
+                <option value="6" selected>大红 (6级)</option>
+                <option value="5">大金 (5级)</option>
+                <option value="4">紫 (4级)</option>
+              </select>
+            </label>
+          </div>
+          <div class="custom-inline-actions">
+            <input type="text" id="customPicUrl" class="input-control" placeholder="图片链接（可选，留空使用战术徽章）">
+            <button type="button" class="btn-primary btn-sm" id="btnSaveCustomInline">创建并添加</button>
+          </div>
+        </div>
+
+        <div class="picker-toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M13.2 13.2L16.5 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="pickerSearch" class="search-input" placeholder="搜名称或拼音首字母（如 kfd / zjc / 显卡）">
+          </div>
+          <div class="grade-pills" id="pickerGradePills">
+            <button type="button" class="pill" data-grade="7">炫彩</button>
+            <button type="button" class="pill active" data-grade="6">大红</button>
+            <button type="button" class="pill" data-grade="5">大金</button>
+            <button type="button" class="pill" data-grade="4">紫及以下</button>
+            <button type="button" class="pill" data-grade="all">全部</button>
+          </div>
+        </div>
+
+        <div id="pickerGrid" class="picker-grid"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn-ghost" id="btnDeleteDay" hidden>删除该日</button>
+      <div class="drawer-footer-right">
+        <button type="button" class="btn-secondary" id="btnCancelDrawer">取消</button>
+        <button type="button" class="btn-primary" id="btnSaveDay">保存战报</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 通用弹窗容器（藏品详情 / GitHub 云同步 / 历史周编辑） -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">详情</h3>
+        <button class="icon-close-btn" type="button" id="btnCloseModal" aria-label="关闭弹窗">
+          <svg class="icon-md" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 轻量 Toast 容器 -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/poster.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

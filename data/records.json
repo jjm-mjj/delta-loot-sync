@@ -1,0 +1,1836 @@
+{
+  "version": 1,
+  "profile": {
+    "playerName": "烽火干员",
+    "seasonStart": "2026-08-24"
+  },
+  "customItems": [],
+  "dailyRecords": {
+    "2026-11-23": {
+      "date": "2026-11-23",
+      "bringOut": 29.7,
+      "loss": 17.1,
+      "netProfit": 12.6,
+      "note": "周一 15 局已全部补齐（含 10 局逐局截图 + 5 局 PC 端合并补录）",
+      "combat": {
+        "matches": 15,
+        "extractRate": null,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": [
+        {
+          "itemId": "15080050014",
+          "count": 2
+        },
+        {
+          "itemId": "ext_gilded_card",
+          "count": 2
+        },
+        {
+          "itemId": "15030050013",
+          "count": 1
+        },
+        {
+          "itemId": "15070040003",
+          "count": 1
+        },
+        {
+          "itemId": "15080050042",
+          "count": 1
+        },
+        {
+          "itemId": "15080050069",
+          "count": 1
+        },
+        {
+          "itemId": "15080050167",
+          "count": 1
+        },
+        {
+          "itemId": "15080050185",
+          "count": 1
+        },
+        {
+          "itemId": "ext_med_robot",
+          "count": 1
+        },
+        {
+          "itemId": "15080050009",
+          "count": 5
+        },
+        {
+          "itemId": "15080050168",
+          "count": 5
+        },
+        {
+          "itemId": "15080050015",
+          "count": 4
+        },
+        {
+          "itemId": "15030040003",
+          "count": 2
+        },
+        {
+          "itemId": "15040010023",
+          "count": 2
+        },
+        {
+          "itemId": "15060040003",
+          "count": 2
+        },
+        {
+          "itemId": "15080050090",
+          "count": 2
+        },
+        {
+          "itemId": "15080050225",
+          "count": 2
+        },
+        {
+          "itemId": "15020010036",
+          "count": 1
+        },
+        {
+          "itemId": "15030050019",
+          "count": 1
+        },
+        {
+          "itemId": "15080050002",
+          "count": 1
+        },
+        {
+          "itemId": "15080050004",
+          "count": 1
+        },
+        {
+          "itemId": "15080050012",
+          "count": 1
+        },
+        {
+          "itemId": "15080050071",
+          "count": 1
+        },
+        {
+          "itemId": "15080050089",
+          "count": 1
+        },
+        {
+          "itemId": "15080050171",
+          "count": 1
+        }
+      ],
+      "matches": [
+        {
+          "fingerprint": "2026-11-23|14:19|AZ3-机密|456821",
+          "time": "14:19",
+          "map": "AZ3-机密",
+          "extracted": false,
+          "lootValue": 456821,
+          "items": [
+            {
+              "itemId": "15080050168",
+              "count": 2
+            },
+            {
+              "itemId": "15080050090",
+              "count": 1
+            },
+            {
+              "itemId": "15080050225",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|14:42|AZ3-机密|1775385",
+          "time": "14:42",
+          "map": "AZ3-机密",
+          "extracted": true,
+          "lootValue": 1775385,
+          "items": [
+            {
+              "itemId": "15030040003",
+              "count": 2
+            },
+            {
+              "itemId": "15080050015",
+              "count": 2
+            },
+            {
+              "itemId": "15080050002",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050012",
+              "count": 1
+            },
+            {
+              "itemId": "15080050168",
+              "count": 1
+            },
+            {
+              "itemId": "15080050171",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|15:19|零号大坝-机密|99516",
+          "time": "15:19",
+          "map": "零号大坝-机密",
+          "extracted": false,
+          "lootValue": 99516,
+          "items": [
+            {
+              "itemId": "15080050009",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|15:22|零号大坝-机密|296063",
+          "time": "15:22",
+          "map": "零号大坝-机密",
+          "extracted": false,
+          "lootValue": 296063,
+          "items": [
+            {
+              "itemId": "15080050009",
+              "count": 2
+            },
+            {
+              "itemId": "15080050004",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|15:32|AZ3-机密|258163",
+          "time": "15:32",
+          "map": "AZ3-机密",
+          "extracted": false,
+          "lootValue": 258163,
+          "items": [
+            {
+              "itemId": "15080050015",
+              "count": 1
+            },
+            {
+              "itemId": "15080050168",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|21:06|AZ3-超临界|790100",
+          "time": "21:06",
+          "map": "AZ3-超临界",
+          "extracted": false,
+          "lootValue": 790100,
+          "items": [
+            {
+              "itemId": "ext_gilded_card",
+              "count": 2
+            },
+            {
+              "itemId": "15040010023",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|21:33|AZ3-超临界|5104139",
+          "time": "21:33",
+          "map": "AZ3-超临界",
+          "extracted": true,
+          "lootValue": 5104139,
+          "items": [
+            {
+              "itemId": "15040010023",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|22:09|AZ3-超临界|1409859",
+          "time": "22:09",
+          "map": "AZ3-超临界",
+          "extracted": false,
+          "lootValue": 1409859,
+          "items": [
+            {
+              "itemId": "ext_med_robot",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|22:36|AZ3-超临界|4432693",
+          "time": "22:36",
+          "map": "AZ3-超临界",
+          "extracted": true,
+          "lootValue": 4432693,
+          "items": [
+            {
+              "itemId": "15080050069",
+              "count": 1
+            },
+            {
+              "itemId": "15060040003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050015",
+              "count": 1
+            },
+            {
+              "itemId": "15080050089",
+              "count": 1
+            },
+            {
+              "itemId": "15080050225",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|23:12|AZ3-超临界|6108339",
+          "time": "23:12",
+          "map": "AZ3-超临界",
+          "extracted": true,
+          "lootValue": 6108339,
+          "items": [
+            {
+              "itemId": "15070040003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050014",
+              "count": 1
+            },
+            {
+              "itemId": "15080050185",
+              "count": 1
+            },
+            {
+              "itemId": "15060040003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050168",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-23|PC补录|剩余5局合并|0",
+          "time": "PC补录",
+          "map": "周一剩余5局合并",
+          "extracted": true,
+          "lootValue": 0,
+          "isSummaryBatch": true,
+          "items": [
+            {
+              "itemId": "15030050013",
+              "count": 1
+            },
+            {
+              "itemId": "15080050014",
+              "count": 1
+            },
+            {
+              "itemId": "15080050042",
+              "count": 1
+            },
+            {
+              "itemId": "15080050167",
+              "count": 1
+            },
+            {
+              "itemId": "15020010036",
+              "count": 1
+            },
+            {
+              "itemId": "15030050019",
+              "count": 1
+            },
+            {
+              "itemId": "15080050071",
+              "count": 1
+            },
+            {
+              "itemId": "15080050090",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2026-11-24": {
+      "date": "2026-11-24",
+      "bringOut": 52.9,
+      "loss": 14.8,
+      "netProfit": 38.0,
+      "officialLootValue": 8.5,
+      "note": "已录 33/38 局出货截图（行动收获合计 52.90M，与官方日报 52.9M 严丝合缝对齐）",
+      "combat": {
+        "matches": 38,
+        "extractRate": 58,
+        "kills": 14,
+        "assists": 0,
+        "operator": "本命干员",
+        "weapon": "G3战斗步枪"
+      },
+      "items": [
+        {
+          "itemId": "ext_blue_room_core",
+          "count": 1
+        },
+        {
+          "itemId": "15080050069",
+          "count": 7
+        },
+        {
+          "itemId": "ext_gilded_card",
+          "count": 5
+        },
+        {
+          "itemId": "15070050001",
+          "count": 3
+        },
+        {
+          "itemId": "15080050014",
+          "count": 3
+        },
+        {
+          "itemId": "15030050013",
+          "count": 2
+        },
+        {
+          "itemId": "15080050042",
+          "count": 2
+        },
+        {
+          "itemId": "15080050131",
+          "count": 2
+        },
+        {
+          "itemId": "15080050167",
+          "count": 2
+        },
+        {
+          "itemId": "15030050001",
+          "count": 1
+        },
+        {
+          "itemId": "15080050010",
+          "count": 1
+        },
+        {
+          "itemId": "15080050058",
+          "count": 1
+        },
+        {
+          "itemId": "15080050067",
+          "count": 1
+        },
+        {
+          "itemId": "15080050178",
+          "count": 1
+        },
+        {
+          "itemId": "ext_armored_battery",
+          "count": 1
+        },
+        {
+          "itemId": "ext_life_support",
+          "count": 1
+        },
+        {
+          "itemId": "ext_plasma_cutter",
+          "count": 1
+        },
+        {
+          "itemId": "ext_sealed_audio",
+          "count": 1
+        },
+        {
+          "itemId": "15070040001",
+          "count": 14
+        },
+        {
+          "itemId": "15080050009",
+          "count": 13
+        },
+        {
+          "itemId": "15080050012",
+          "count": 10
+        },
+        {
+          "itemId": "15030040003",
+          "count": 8
+        },
+        {
+          "itemId": "15080050004",
+          "count": 7
+        },
+        {
+          "itemId": "15030050003",
+          "count": 6
+        },
+        {
+          "itemId": "15040010023",
+          "count": 6
+        },
+        {
+          "itemId": "15060080014",
+          "count": 6
+        },
+        {
+          "itemId": "15080050015",
+          "count": 6
+        },
+        {
+          "itemId": "15080050090",
+          "count": 6
+        },
+        {
+          "itemId": "15080050133",
+          "count": 6
+        },
+        {
+          "itemId": "15080050138",
+          "count": 6
+        },
+        {
+          "itemId": "15080050140",
+          "count": 6
+        },
+        {
+          "itemId": "15080050135",
+          "count": 5
+        },
+        {
+          "itemId": "15080050137",
+          "count": 4
+        },
+        {
+          "itemId": "15080050165",
+          "count": 3
+        },
+        {
+          "itemId": "15080050168",
+          "count": 3
+        },
+        {
+          "itemId": "15030040013",
+          "count": 2
+        },
+        {
+          "itemId": "15080050035",
+          "count": 2
+        },
+        {
+          "itemId": "15080050071",
+          "count": 2
+        },
+        {
+          "itemId": "15080050083",
+          "count": 2
+        },
+        {
+          "itemId": "15080050089",
+          "count": 2
+        },
+        {
+          "itemId": "15080050126",
+          "count": 2
+        },
+        {
+          "itemId": "15080050174",
+          "count": 2
+        },
+        {
+          "itemId": "15080050179",
+          "count": 2
+        },
+        {
+          "itemId": "15080050180",
+          "count": 2
+        },
+        {
+          "itemId": "15080050188",
+          "count": 2
+        },
+        {
+          "itemId": "15080050226",
+          "count": 2
+        },
+        {
+          "itemId": "15060040001",
+          "count": 1
+        },
+        {
+          "itemId": "15060040003",
+          "count": 1
+        },
+        {
+          "itemId": "15080050025",
+          "count": 1
+        },
+        {
+          "itemId": "15080050033",
+          "count": 1
+        },
+        {
+          "itemId": "15080050115",
+          "count": 1
+        },
+        {
+          "itemId": "15080050129",
+          "count": 1
+        },
+        {
+          "itemId": "15080050132",
+          "count": 1
+        },
+        {
+          "itemId": "15080050162",
+          "count": 1
+        },
+        {
+          "itemId": "15080050163",
+          "count": 1
+        },
+        {
+          "itemId": "15080050169",
+          "count": 1
+        },
+        {
+          "itemId": "15080050171",
+          "count": 1
+        },
+        {
+          "itemId": "15080050223",
+          "count": 1
+        },
+        {
+          "itemId": "15080050234",
+          "count": 1
+        }
+      ],
+      "matches": [
+        {
+          "fingerprint": "2026-11-24|09:47|航天基地-绝密|5965599",
+          "time": "09:47",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 5965599,
+          "items": [
+            {
+              "itemId": "ext_blue_room_core",
+              "count": 1
+            },
+            {
+              "itemId": "ext_gilded_card",
+              "count": 2
+            },
+            {
+              "itemId": "ext_sealed_audio",
+              "count": 1
+            },
+            {
+              "itemId": "15030050003",
+              "count": 2
+            },
+            {
+              "itemId": "15070040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050012",
+              "count": 1
+            },
+            {
+              "itemId": "15080050168",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|10:05|航天基地-绝密|3793881",
+          "time": "10:05",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 3793881,
+          "items": [
+            {
+              "itemId": "15030050013",
+              "count": 2
+            },
+            {
+              "itemId": "15080050004",
+              "count": 2
+            },
+            {
+              "itemId": "15030040013",
+              "count": 1
+            },
+            {
+              "itemId": "15040010023",
+              "count": 1
+            },
+            {
+              "itemId": "15070040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050033",
+              "count": 1
+            },
+            {
+              "itemId": "15080050090",
+              "count": 1
+            },
+            {
+              "itemId": "15080050168",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|10:31|航天基地-绝密|984171",
+          "time": "10:31",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 984171,
+          "items": [
+            {
+              "itemId": "15070040001",
+              "count": 2
+            },
+            {
+              "itemId": "15060080014",
+              "count": 1
+            },
+            {
+              "itemId": "15080050035",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|10:44|航天基地-绝密|560637",
+          "time": "10:44",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 560637,
+          "items": [
+            {
+              "itemId": "15080050014",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 2
+            },
+            {
+              "itemId": "15080050090",
+              "count": 2
+            },
+            {
+              "itemId": "15080050135",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|10:54|航天基地-绝密|2991323",
+          "time": "10:54",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2991323,
+          "items": [
+            {
+              "itemId": "15080050042",
+              "count": 1
+            },
+            {
+              "itemId": "15080050058",
+              "count": 1
+            },
+            {
+              "itemId": "15080050069",
+              "count": 1
+            },
+            {
+              "itemId": "15060080014",
+              "count": 2
+            },
+            {
+              "itemId": "15080050012",
+              "count": 1
+            },
+            {
+              "itemId": "15080050140",
+              "count": 1
+            },
+            {
+              "itemId": "15080050188",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|11:11|航天基地-绝密|113377",
+          "time": "11:11",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 113377,
+          "items": [
+            {
+              "itemId": "15070040001",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|11:18|航天基地-绝密|2967320",
+          "time": "11:18",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2967320,
+          "items": [
+            {
+              "itemId": "ext_armored_battery",
+              "count": 1
+            },
+            {
+              "itemId": "15080050012",
+              "count": 3
+            },
+            {
+              "itemId": "15070040001",
+              "count": 2
+            },
+            {
+              "itemId": "15080050009",
+              "count": 2
+            },
+            {
+              "itemId": "15030040003",
+              "count": 1
+            },
+            {
+              "itemId": "15060080014",
+              "count": 1
+            },
+            {
+              "itemId": "15080050129",
+              "count": 1
+            },
+            {
+              "itemId": "15080050133",
+              "count": 1
+            },
+            {
+              "itemId": "15080050138",
+              "count": 1
+            },
+            {
+              "itemId": "15080050162",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|11:31|航天基地-绝密|342678",
+          "time": "11:31",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 342678,
+          "items": [
+            {
+              "itemId": "15040010023",
+              "count": 1
+            },
+            {
+              "itemId": "15080050004",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|11:36|航天基地-绝密|331520",
+          "time": "11:36",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 331520,
+          "items": [
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050090",
+              "count": 1
+            },
+            {
+              "itemId": "15080050165",
+              "count": 1
+            },
+            {
+              "itemId": "15080050179",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|11:43|航天基地-绝密|758757",
+          "time": "11:43",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 758757,
+          "items": [
+            {
+              "itemId": "15070050001",
+              "count": 1
+            },
+            {
+              "itemId": "15030040013",
+              "count": 1
+            },
+            {
+              "itemId": "15060080014",
+              "count": 1
+            },
+            {
+              "itemId": "15070040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050126",
+              "count": 1
+            },
+            {
+              "itemId": "15080050223",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|12:07|航天基地-绝密|784898",
+          "time": "12:07",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 784898,
+          "items": [
+            {
+              "itemId": "15030050003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050115",
+              "count": 1
+            },
+            {
+              "itemId": "15080050234",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|12:24|航天基地-绝密|234217",
+          "time": "12:24",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 234217,
+          "items": [
+            {
+              "itemId": "15070040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050126",
+              "count": 1
+            },
+            {
+              "itemId": "15080050138",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|12:29|航天基地-绝密|1132079",
+          "time": "12:29",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 1132079,
+          "items": [
+            {
+              "itemId": "15030040003",
+              "count": 2
+            },
+            {
+              "itemId": "15070040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050025",
+              "count": 1
+            },
+            {
+              "itemId": "15080050138",
+              "count": 1
+            },
+            {
+              "itemId": "15080050140",
+              "count": 1
+            },
+            {
+              "itemId": "15080050165",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|12:41|航天基地-绝密|1312515",
+          "time": "12:41",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 1312515,
+          "items": [
+            {
+              "itemId": "15060080014",
+              "count": 1
+            },
+            {
+              "itemId": "15070040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050012",
+              "count": 1
+            },
+            {
+              "itemId": "15080050163",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|12:53|航天基地-绝密|634169",
+          "time": "12:53",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 634169,
+          "items": [
+            {
+              "itemId": "15080050004",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050012",
+              "count": 1
+            },
+            {
+              "itemId": "15080050071",
+              "count": 1
+            },
+            {
+              "itemId": "15080050137",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|12:59|航天基地-绝密|1168290",
+          "time": "12:59",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 1168290,
+          "items": [
+            {
+              "itemId": "15080050167",
+              "count": 1
+            },
+            {
+              "itemId": "15030040003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050071",
+              "count": 1
+            },
+            {
+              "itemId": "15080050089",
+              "count": 1
+            },
+            {
+              "itemId": "15080050133",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|13:11|航天基地-绝密|2227771",
+          "time": "13:11",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2227771,
+          "items": [
+            {
+              "itemId": "15080050069",
+              "count": 1
+            },
+            {
+              "itemId": "15070040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050169",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|13:23|航天基地-绝密|2361747",
+          "time": "13:23",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2361747,
+          "items": [
+            {
+              "itemId": "15080050014",
+              "count": 1
+            },
+            {
+              "itemId": "15080050131",
+              "count": 1
+            },
+            {
+              "itemId": "15030050003",
+              "count": 1
+            },
+            {
+              "itemId": "15060040003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050138",
+              "count": 1
+            },
+            {
+              "itemId": "15080050174",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|13:35|航天基地-绝密|2354605",
+          "time": "13:35",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2354605,
+          "items": [
+            {
+              "itemId": "15080050069",
+              "count": 1
+            },
+            {
+              "itemId": "15080050133",
+              "count": 2
+            },
+            {
+              "itemId": "15030040003",
+              "count": 1
+            },
+            {
+              "itemId": "15030050003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050180",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|13:54|航天基地-绝密|332868",
+          "time": "13:54",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 332868,
+          "items": [
+            {
+              "itemId": "ext_gilded_card",
+              "count": 1
+            },
+            {
+              "itemId": "15080050133",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|13:57|航天基地-绝密|573464",
+          "time": "13:57",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 573464,
+          "items": [
+            {
+              "itemId": "15080050089",
+              "count": 1
+            },
+            {
+              "itemId": "15080050226",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|14:09|航天基地-绝密|1647508",
+          "time": "14:09",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 1647508,
+          "items": [
+            {
+              "itemId": "15070050001",
+              "count": 1
+            },
+            {
+              "itemId": "15040010023",
+              "count": 1
+            },
+            {
+              "itemId": "15080050035",
+              "count": 1
+            },
+            {
+              "itemId": "15080050135",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|14:21|航天基地-绝密|1219580",
+          "time": "14:21",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 1219580,
+          "items": [
+            {
+              "itemId": "15080050069",
+              "count": 1
+            },
+            {
+              "itemId": "15080050131",
+              "count": 1
+            },
+            {
+              "itemId": "ext_plasma_cutter",
+              "count": 1
+            },
+            {
+              "itemId": "15080050012",
+              "count": 1
+            },
+            {
+              "itemId": "15080050015",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|14:33|航天基地-绝密|1110184",
+          "time": "14:33",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 1110184,
+          "items": [
+            {
+              "itemId": "15080050167",
+              "count": 1
+            },
+            {
+              "itemId": "15070040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050012",
+              "count": 1
+            },
+            {
+              "itemId": "15080050165",
+              "count": 1
+            },
+            {
+              "itemId": "15080050174",
+              "count": 1
+            },
+            {
+              "itemId": "15080050180",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|14:45|航天基地-绝密|1931125",
+          "time": "14:45",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 1931125,
+          "items": [
+            {
+              "itemId": "15080050010",
+              "count": 1
+            },
+            {
+              "itemId": "15030050003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050012",
+              "count": 1
+            },
+            {
+              "itemId": "15080050135",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|14:57|航天基地-绝密|1275067",
+          "time": "14:57",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 1275067,
+          "items": [
+            {
+              "itemId": "15030050001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050069",
+              "count": 1
+            },
+            {
+              "itemId": "15080050178",
+              "count": 1
+            },
+            {
+              "itemId": "ext_gilded_card",
+              "count": 1
+            },
+            {
+              "itemId": "15060040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050015",
+              "count": 1
+            },
+            {
+              "itemId": "15080050140",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|15:18|航天基地-绝密|596612",
+          "time": "15:18",
+          "map": "航天基地-绝密",
+          "extracted": false,
+          "lootValue": 596612,
+          "items": [
+            {
+              "itemId": "15080050069",
+              "count": 1
+            },
+            {
+              "itemId": "15080050004",
+              "count": 2
+            },
+            {
+              "itemId": "15080050090",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|15:24|航天基地-绝密|2094324",
+          "time": "15:24",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2094324,
+          "items": [
+            {
+              "itemId": "15080050015",
+              "count": 1
+            },
+            {
+              "itemId": "15080050083",
+              "count": 1
+            },
+            {
+              "itemId": "15080050090",
+              "count": 1
+            },
+            {
+              "itemId": "15080050132",
+              "count": 1
+            },
+            {
+              "itemId": "15080050138",
+              "count": 1
+            },
+            {
+              "itemId": "15080050140",
+              "count": 1
+            },
+            {
+              "itemId": "15080050171",
+              "count": 1
+            },
+            {
+              "itemId": "15080050226",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|15:36|航天基地-绝密|1187433",
+          "time": "15:36",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 1187433,
+          "items": [
+            {
+              "itemId": "15030040003",
+              "count": 1
+            },
+            {
+              "itemId": "15040010023",
+              "count": 1
+            },
+            {
+              "itemId": "15080050004",
+              "count": 1
+            },
+            {
+              "itemId": "15080050015",
+              "count": 1
+            },
+            {
+              "itemId": "15080050083",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|15:49|航天基地-绝密|2179277",
+          "time": "15:49",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2179277,
+          "items": [
+            {
+              "itemId": "15070050001",
+              "count": 1
+            },
+            {
+              "itemId": "ext_gilded_card",
+              "count": 1
+            },
+            {
+              "itemId": "ext_life_support",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 2
+            },
+            {
+              "itemId": "15080050015",
+              "count": 1
+            },
+            {
+              "itemId": "15080050140",
+              "count": 1
+            },
+            {
+              "itemId": "15080050188",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|16:06|航天基地-绝密|2790242",
+          "time": "16:06",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2790242,
+          "items": [
+            {
+              "itemId": "15040010023",
+              "count": 1
+            },
+            {
+              "itemId": "15080050140",
+              "count": 1
+            },
+            {
+              "itemId": "15080050179",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|16:18|航天基地-绝密|2243748",
+          "time": "16:18",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2243748,
+          "items": [
+            {
+              "itemId": "15080050014",
+              "count": 1
+            },
+            {
+              "itemId": "15080050042",
+              "count": 1
+            },
+            {
+              "itemId": "15080050135",
+              "count": 2
+            },
+            {
+              "itemId": "15080050137",
+              "count": 2
+            },
+            {
+              "itemId": "15040010023",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050015",
+              "count": 1
+            },
+            {
+              "itemId": "15080050138",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-24|16:31|航天基地-绝密|2703693",
+          "time": "16:31",
+          "map": "航天基地-绝密",
+          "extracted": true,
+          "lootValue": 2703693,
+          "items": [
+            {
+              "itemId": "15080050067",
+              "count": 1
+            },
+            {
+              "itemId": "15080050069",
+              "count": 1
+            },
+            {
+              "itemId": "15030040003",
+              "count": 2
+            },
+            {
+              "itemId": "15070040001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050133",
+              "count": 1
+            },
+            {
+              "itemId": "15080050137",
+              "count": 1
+            },
+            {
+              "itemId": "15080050168",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2026-11-25": {
+      "date": "2026-11-25",
+      "bringOut": null,
+      "loss": null,
+      "netProfit": null,
+      "officialLootValue": null,
+      "note": "已录 5 局真实截图（5局行动收获合计 9.07M，含 2 张高价值紫卡，待补当日官方日报财务）",
+      "combat": {
+        "matches": 5,
+        "extractRate": 60,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": [
+        {
+          "itemId": "15070040003",
+          "count": 2
+        },
+        {
+          "itemId": "15060040004",
+          "count": 1
+        },
+        {
+          "itemId": "ext_key_canteen_dish",
+          "count": 1
+        },
+        {
+          "itemId": "ext_key_ocean_monitor",
+          "count": 1
+        },
+        {
+          "itemId": "15030040003",
+          "count": 2
+        },
+        {
+          "itemId": "15080050165",
+          "count": 2
+        },
+        {
+          "itemId": "15080050002",
+          "count": 1
+        },
+        {
+          "itemId": "15080050009",
+          "count": 1
+        },
+        {
+          "itemId": "15080050012",
+          "count": 1
+        },
+        {
+          "itemId": "15080050035",
+          "count": 1
+        },
+        {
+          "itemId": "15080050071",
+          "count": 1
+        },
+        {
+          "itemId": "15080050089",
+          "count": 1
+        },
+        {
+          "itemId": "15080050137",
+          "count": 1
+        },
+        {
+          "itemId": "15080050138",
+          "count": 1
+        },
+        {
+          "itemId": "15080050168",
+          "count": 1
+        }
+      ],
+      "matches": [
+        {
+          "fingerprint": "2026-11-25|20:42|AZ3-机密|2792295",
+          "time": "20:42",
+          "map": "AZ3-机密",
+          "extracted": true,
+          "lootValue": 2792295,
+          "items": [
+            {
+              "itemId": "15060040004",
+              "count": 1
+            },
+            {
+              "itemId": "15070040003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050012",
+              "count": 1
+            },
+            {
+              "itemId": "15080050071",
+              "count": 1
+            },
+            {
+              "itemId": "15080050138",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-25|21:17|AZ3-机密|2520449",
+          "time": "21:17",
+          "map": "AZ3-机密",
+          "extracted": true,
+          "lootValue": 2520449,
+          "items": [
+            {
+              "itemId": "ext_key_ocean_monitor",
+              "count": 1
+            },
+            {
+              "itemId": "15030040003",
+              "count": 2
+            },
+            {
+              "itemId": "15080050165",
+              "count": 2
+            },
+            {
+              "itemId": "15080050002",
+              "count": 1
+            },
+            {
+              "itemId": "15080050035",
+              "count": 1
+            },
+            {
+              "itemId": "15080050089",
+              "count": 1
+            },
+            {
+              "itemId": "15080050168",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-25|21:48|AZ3-机密|223307",
+          "time": "21:48",
+          "map": "AZ3-机密",
+          "extracted": false,
+          "lootValue": 223307,
+          "items": [
+            {
+              "itemId": "15070040003",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-25|22:14|AZ3-机密|1320397",
+          "time": "22:14",
+          "map": "AZ3-机密",
+          "extracted": false,
+          "lootValue": 1320397,
+          "items": [
+            {
+              "itemId": "ext_key_canteen_dish",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-11-25|22:21|AZ3-机密|2215037",
+          "time": "22:21",
+          "map": "AZ3-机密",
+          "extracted": true,
+          "lootValue": 2215037,
+          "items": [
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050137",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "historicalWeeks": {
+    "2026-11-16": {
+      "weekNum": 13,
+      "netProfit": 39.5,
+      "bringOut": null,
+      "loss": null
+    },
+    "2026-11-09": {
+      "weekNum": 12,
+      "netProfit": 4.9,
+      "bringOut": null,
+      "loss": null
+    },
+    "2026-11-02": {
+      "weekNum": 11,
+      "netProfit": -4.2,
+      "bringOut": null,
+      "loss": null
+    },
+    "2026-10-26": {
+      "weekNum": 10,
+      "netProfit": 87.1,
+      "bringOut": null,
+      "loss": null
+    },
+    "2026-10-19": {
+      "weekNum": 9,
+      "netProfit": 46.1,
+      "bringOut": null,
+      "loss": null
+    },
+    "2026-10-12": {
+      "weekNum": 8,
+      "netProfit": 28.6,
+      "bringOut": null,
+      "loss": null
+    },
+    "2026-10-05": {
+      "weekNum": 7,
+      "netProfit": 50.3,
+      "bringOut": null,
+      "loss": null
+    }
+  },
+  "dataVersion": 9
+}

@@ -1,0 +1,5 @@
+.DS_Store
+assets/
+scripts/_raw/
+*.log
+__pycache__/
