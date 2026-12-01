@@ -1786,6 +1786,76 @@
           ]
         }
       ]
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "bringOut": 6.1,
+      "loss": 1.9,
+      "netProfit": 4.2,
+      "officialLootValue": null,
+      "note": "第15周周一（源自 11.30 官方周报与昨日收益截图合并录入，含压水堆服务器室紫卡，昨日净收益 4,230,379）",
+      "combat": {
+        "matches": 0,
+        "extractRate": null,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": [
+        {
+          "itemId": "15030050018",
+          "count": 1
+        },
+        {
+          "itemId": "15060080015",
+          "count": 1
+        },
+        {
+          "itemId": "15080050014",
+          "count": 1
+        },
+        {
+          "itemId": "ext_key_pwr_server",
+          "count": 1
+        },
+        {
+          "itemId": "15080050015",
+          "count": 2
+        },
+        {
+          "itemId": "15080050165",
+          "count": 2
+        },
+        {
+          "itemId": "15030050003",
+          "count": 1
+        },
+        {
+          "itemId": "15080050012",
+          "count": 1
+        },
+        {
+          "itemId": "15080050090",
+          "count": 1
+        },
+        {
+          "itemId": "15080050129",
+          "count": 1
+        },
+        {
+          "itemId": "15080050169",
+          "count": 1
+        },
+        {
+          "itemId": "15080050174",
+          "count": 1
+        },
+        {
+          "itemId": "15080050210",
+          "count": 1
+        }
+      ]
     }
   },
   "historicalWeeks": {
@@ -1832,5 +1902,6 @@
       "loss": null
     }
   },
-  "dataVersion": 9
+  "dataVersion": 10,
+  "updatedAt": "2026-12-01T06:19:08Z"
 }
