@@ -729,6 +729,35 @@ button {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
+.loot-card.is-draggable {
+  cursor: grab;
+  user-select: none;
+}
+
+.loot-card.is-draggable:active {
+  cursor: grabbing;
+}
+
+.loot-card.is-draggable .loot-img-box img {
+  pointer-events: none;
+}
+
+.loot-card.is-dragging {
+  opacity: 0.42;
+  transform: scale(0.97);
+  border-style: dashed;
+}
+
+.loot-card.drag-over-before {
+  box-shadow: -3px 0 0 0 var(--accent-green), 0 0 18px rgba(34, 229, 139, 0.28);
+  border-color: rgba(34, 229, 139, 0.75);
+}
+
+.loot-card.drag-over-after {
+  box-shadow: 3px 0 0 0 var(--accent-green), 0 0 18px rgba(34, 229, 139, 0.28);
+  border-color: rgba(34, 229, 139, 0.75);
+}
+
 .loot-card.grade-7 {
   background: var(--grade-7-bg);
   border-color: var(--grade-7-border);

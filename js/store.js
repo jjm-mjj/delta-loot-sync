@@ -427,6 +427,9 @@
         if (!state.records.historicalWeeks) {
           state.records.historicalWeeks = {}
         }
+        if (!state.records.customSortRank || typeof state.records.customSortRank !== 'object') {
+          state.records.customSortRank = {}
+        }
 
         rebuildCatalogMap()
         notifySyncStatus()
@@ -439,16 +442,111 @@
     return Boolean(item && (item.category === '钥匙房卡' || item.category === '密钥藏品'))
   }
 
-  function getItemSortWeight (item) {
+  function getBaseSortWeight (item) {
     var g = Number(item && item.grade) || 0
-    if (g >= 7) return 70
+    if (g >= 7) return 70000
     if (isKeycardItem(item)) {
-      if (g >= 6) return 62
-      if (g === 5) return 58
-      if (g === 4) return 56
-      return g * 10 + 2
+      if (g >= 6) return 62000
+      if (g === 5) return 58000
+      if (g === 4) return 56000
+      return g * 1000 + 200
     }
-    return g * 10
+    return g * 10000
+  }
+
+  function getItemSortWeight (item) {
+    var rank = state.records && state.records.customSortRank
+    if (item && item.id && rank && typeof rank[item.id] === 'number' && isFinite(rank[item.id])) {
+      return rank[item.id]
+    }
+    return getBaseSortWeight(item)
+  }
+
+  function hasCustomSortRank () {
+    var rank = state.records && state.records.customSortRank
+    return Boolean(rank && Object.keys(rank).length > 0)
+  }
+
+  function resetCustomSortRank () {
+    if (!state.records) return
+    state.records.customSortRank = {}
+    persistLocal()
+  }
+
+  function reorderItemsByVisibleList (visibleIds, draggedId, targetId, placeAfter) {
+    if (!state.records || !Array.isArray(visibleIds) || !draggedId || !targetId || draggedId === targetId) {
+      return false
+    }
+    var newOrder = visibleIds.filter(function (id) { return id !== draggedId })
+    var tIdx = newOrder.indexOf(targetId)
+    if (tIdx === -1) return false
+    var insertIdx = placeAfter ? tIdx + 1 : tIdx
+    newOrder.splice(insertIdx, 0, draggedId)
+
+    if (!state.records.customSortRank || typeof state.records.customSortRank !== 'object') {
+      state.records.customSortRank = {}
+    }
+    var rank = state.records.customSortRank
+    var idx = newOrder.indexOf(draggedId)
+    var leftScore = idx > 0 ? getItemSortWeight(getItemById(newOrder[idx - 1])) : null
+    var rightScore = idx < newOrder.length - 1 ? getItemSortWeight(getItemById(newOrder[idx + 1])) : null
+
+    if (leftScore === null && rightScore !== null) {
+      rank[draggedId] = Number((rightScore + 1000).toFixed(4))
+    } else if (rightScore === null && leftScore !== null) {
+      rank[draggedId] = Number((leftScore - 1000).toFixed(4))
+    } else if (leftScore !== null && rightScore !== null && (leftScore - rightScore) >= 0.01) {
+      rank[draggedId] = Number(((leftScore + rightScore) / 2).toFixed(4))
+    } else {
+      var anchorHigh = leftScore !== null ? leftScore : (rightScore !== null ? rightScore : 50000)
+      var anchorLow = rightScore !== null ? rightScore : anchorHigh
+      var L = idx
+      while (L > 0) {
+        var prevW = getItemSortWeight(getItemById(newOrder[L - 1]))
+        if (prevW <= anchorHigh + 0.01) {
+          anchorHigh = Math.max(anchorHigh, prevW)
+          L -= 1
+        } else {
+          break
+        }
+      }
+      var R = idx
+      while (R < newOrder.length - 1) {
+        var nextW = getItemSortWeight(getItemById(newOrder[R + 1]))
+        if (nextW >= anchorLow - 0.01) {
+          anchorLow = Math.min(anchorLow, nextW)
+          R += 1
+        } else {
+          break
+        }
+      }
+      var upper = L > 0 ? Math.min(getItemSortWeight(getItemById(newOrder[L - 1])), anchorHigh + 400) : anchorHigh + 400
+      var lower = R < newOrder.length - 1 ? Math.max(getItemSortWeight(getItemById(newOrder[R + 1])), anchorLow - 400) : anchorLow - 400
+      if (upper - lower < 1) {
+        upper = anchorHigh + 400
+        lower = anchorLow - 400
+      }
+      var count = R - L + 1
+      for (var t = 0; t < count; t++) {
+        rank[newOrder[L + t]] = Number((upper - (upper - lower) * (t + 1) / (count + 1)).toFixed(4))
+      }
+    }
+
+    persistLocal()
+    return true
+  }
+
+  function pinItemToTop (itemId, visibleIds) {
+    if (!itemId) return false
+    var list = Array.isArray(visibleIds) && visibleIds.length
+      ? visibleIds.slice()
+      : getAllItems().map(function (x) { return x.id })
+    if (list.indexOf(itemId) === -1) {
+      list.push(itemId)
+    }
+    var firstId = list[0]
+    if (!firstId || firstId === itemId) return false
+    return reorderItemsByVisibleList(list, itemId, firstId, false)
   }
 
   /**
@@ -1084,6 +1182,7 @@
     if (!state.records.customItems) state.records.customItems = []
     if (!state.records.priceOverrides) state.records.priceOverrides = {}
     if (!state.records.historicalWeeks) state.records.historicalWeeks = {}
+    if (!state.records.customSortRank || typeof state.records.customSortRank !== 'object') state.records.customSortRank = {}
     persistLocal(options)
     return state.records
   }
@@ -1303,6 +1402,10 @@
     getItemById: getItemById,
     isKeycardItem: isKeycardItem,
     getItemSortWeight: getItemSortWeight,
+    hasCustomSortRank: hasCustomSortRank,
+    resetCustomSortRank: resetCustomSortRank,
+    reorderItemsByVisibleList: reorderItemsByVisibleList,
+    pinItemToTop: pinItemToTop,
     getWeekStart: getWeekStart,
     getWeekInfo: getWeekInfo,
     getWeekSummary: getWeekSummary,

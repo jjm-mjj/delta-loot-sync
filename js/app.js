@@ -306,6 +306,9 @@
     html += '    <div class="section-title-wrap">'
     html += '      <h2 class="section-title">本周完整藏品带出</h2>'
     html += '      <span class="mini-badge">共 ' + summary.distinctItemsCount + ' 种 · ' + summary.totalItemsCount + ' 件</span>'
+    if (ui.weeklySortBy === 'grade' && filtered.length > 1) {
+      html += '      <span class="mini-badge" style="color:var(--accent-green);">支持拖拽排序</span>'
+    }
     html += '    </div>'
     html += '    <div class="section-controls">'
     html += '      <div class="grade-pills" id="weeklyGradeFilter">'
@@ -316,7 +319,7 @@
     html += '        <button type="button" class="pill ' + (ui.weeklyFilterGrade === '4' ? 'active' : '') + '" data-grade="4">紫及以下</button>'
     html += '      </div>'
     html += '      <select id="weeklySortSelect" class="select-compact" aria-label="排序方式">'
-    html += '        <option value="grade" ' + (ui.weeklySortBy === 'grade' ? 'selected' : '') + '>按品级与数量</option>'
+    html += '        <option value="grade" ' + (ui.weeklySortBy === 'grade' ? 'selected' : '') + '>自定义 / 品级排序</option>'
     if (summary.hasAnyPrice) {
       html += '        <option value="value" ' + (ui.weeklySortBy === 'value' ? 'selected' : '') + '>按总估值排序</option>'
       html += '        <option value="price" ' + (ui.weeklySortBy === 'price' ? 'selected' : '') + '>按单价排序</option>'
@@ -324,6 +327,9 @@
     html += '        <option value="count" ' + (ui.weeklySortBy === 'count' ? 'selected' : '') + '>按数量排序</option>'
     html += '        <option value="name" ' + (ui.weeklySortBy === 'name' ? 'selected' : '') + '>按名称排序</option>'
     html += '      </select>'
+    if (ui.weeklySortBy === 'grade' && store.hasCustomSortRank && store.hasCustomSortRank()) {
+      html += '      <button type="button" class="btn-ghost btn-sm" id="btnResetSortRank" title="恢复默认品级顺序">重置排序</button>'
+    }
     html += '      <div class="search-wrap" style="width: 170px;">'
     html += '        <svg class="search-icon" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L16.5 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
     html += '        <input type="text" id="weeklySearchInput" class="search-input" placeholder="筛本周藏品" value="' + escapeHtml(ui.weeklySearch) + '">'
@@ -341,11 +347,12 @@
       html += '  <button type="button" class="btn-primary btn-sm" id="btnEmptyAdd">+ 记录出货</button>'
       html += '</div>'
     } else {
-      html += '<div class="loot-grid">'
+      var canDragWeekly = ui.weeklySortBy === 'grade' && filtered.length > 1
+      html += '<div class="loot-grid" id="weeklyLootGrid">'
       for (var k = 0; k < filtered.length; k++) {
         var row = filtered[k]
         var gCls = getGradeClass(row.item.grade)
-        html += '<div class="loot-card ' + gCls + '" data-inspect-item="' + escapeHtml(row.itemId) + '" role="button" tabindex="0">'
+        html += '<div class="loot-card ' + gCls + (canDragWeekly ? ' is-draggable' : '') + '" data-inspect-item="' + escapeHtml(row.itemId) + '" data-sort-item="' + escapeHtml(row.itemId) + '"' + (canDragWeekly ? ' draggable="true"' : '') + ' role="button" tabindex="0">'
         html += '  <span class="loot-grade-dot">' + getGradeName(row.item.grade) + '</span>'
         html += '  <span class="loot-qty-badge">x' + row.count + '</span>'
         html += '  <div class="loot-img-box">' + renderItemImg(row.item) + '</div>'
@@ -462,6 +469,14 @@
       }
     }
 
+    if ($('btnResetSortRank')) {
+      $('btnResetSortRank').onclick = function () {
+        store.resetCustomSortRank()
+        showToast('已恢复默认品级顺序')
+        renderWeeklyView()
+      }
+    }
+
     var searchInp = $('weeklySearchInput')
     if (searchInp) {
       searchInp.oninput = function () {
@@ -476,13 +491,18 @@
       }
     }
 
-    // 点击藏品查看详情弹窗
+    // 点击藏品查看详情弹窗（拖拽结束瞬间不误触）
     var cards = container.querySelectorAll('[data-inspect-item]')
     for (var c = 0; c < cards.length; c++) {
       cards[c].onclick = function () {
+        if (window.__deltaLootDragging) return
         var itemId = this.getAttribute('data-inspect-item')
         openItemDetailModal(itemId, summary)
       }
+    }
+
+    if (ui.weeklySortBy === 'grade' && filtered.length > 1) {
+      bindLootGridDragSort($('weeklyLootGrid'), renderWeeklyView)
     }
 
     // 点击资产周历切周
@@ -619,22 +639,26 @@
       }
 
       if (activeSubTab === 'loot') {
+        var canDragDaily = curItems.length > 1
         html += '<div class="section-block" style="margin-top: 18px;">'
         html += '  <div class="section-header">'
-        html += '    <div class="section-title-wrap"><h3 class="section-title" style="font-size:15px;">当日带出全部藏品</h3><span class="mini-badge">共 ' + curItems.length + ' 种 · ' + dayTotalCount + ' 件' + dayEstBadge + officialValBadge + '</span></div>'
+        html += '    <div class="section-title-wrap"><h3 class="section-title" style="font-size:15px;">当日带出全部藏品</h3><span class="mini-badge">共 ' + curItems.length + ' 种 · ' + dayTotalCount + ' 件' + dayEstBadge + officialValBadge + '</span>' + (canDragDaily ? '<span class="mini-badge" style="color:var(--accent-green);">可拖拽调整全局价值顺位</span>' : '') + '</div>'
+        if (canDragDaily && store.hasCustomSortRank && store.hasCustomSortRank()) {
+          html += '    <div class="section-controls"><button type="button" class="btn-ghost btn-sm" id="btnDailyResetSort">重置排序</button></div>'
+        }
         html += '  </div>'
         if (!curItems.length) {
           html += '<div class="empty-box"><p>当天尚未勾选出货藏品</p><button type="button" class="btn-secondary btn-sm" id="btnAddItemsForDay">添加藏品</button></div>'
         } else {
-          html += '<div class="loot-grid">'
+          html += '<div class="loot-grid" id="dailyLootGrid">'
           for (var j = 0; j < curItems.length; j++) {
             var row = curItems[j]
-            html += '<div class="loot-card ' + getGradeClass(row.item.grade) + '">'
+            html += '<div class="loot-card ' + getGradeClass(row.item.grade) + (canDragDaily ? ' is-draggable' : '') + '" data-sort-item="' + escapeHtml(row.itemId) + '" data-daily-inspect="' + escapeHtml(row.itemId) + '"' + (canDragDaily ? ' draggable="true"' : '') + '>'
             html += '  <span class="loot-grade-dot">' + getGradeName(row.item.grade) + '</span>'
             html += '  <div class="quick-adjust-bar">'
-            html += '    <button type="button" class="adj-btn" data-adj-id="' + escapeHtml(row.itemId) + '" data-delta="-1" aria-label="减少">-</button>'
+            html += '    <button type="button" class="adj-btn" draggable="false" data-adj-id="' + escapeHtml(row.itemId) + '" data-delta="-1" aria-label="减少">-</button>'
             html += '    <span class="adj-count">x' + row.count + '</span>'
-            html += '    <button type="button" class="adj-btn" data-adj-id="' + escapeHtml(row.itemId) + '" data-delta="1" aria-label="增加">+</button>'
+            html += '    <button type="button" class="adj-btn" draggable="false" data-adj-id="' + escapeHtml(row.itemId) + '" data-delta="1" aria-label="增加">+</button>'
             html += '  </div>'
             html += '  <div class="loot-img-box">' + renderItemImg(row.item) + '</div>'
             html += '  <div class="loot-info-bar">'
@@ -888,6 +912,7 @@
 
     var adjBtns = container.querySelectorAll('[data-adj-id]')
     for (var a = 0; a < adjBtns.length; a++) {
+      adjBtns[a].ondragstart = function (e) { e.preventDefault(); e.stopPropagation() }
       adjBtns[a].onclick = function (e) {
         e.stopPropagation()
         var itemId = this.getAttribute('data-adj-id')
@@ -895,6 +920,90 @@
         store.adjustDayItemCount(current.date, itemId, delta)
         renderDailyView()
       }
+    }
+
+    var dailyInspectCards = container.querySelectorAll('[data-daily-inspect]')
+    for (var di = 0; di < dailyInspectCards.length; di++) {
+      dailyInspectCards[di].onclick = function () {
+        if (window.__deltaLootDragging) return
+        openItemDetailModal(this.getAttribute('data-daily-inspect'), null)
+      }
+    }
+
+    if ($('btnDailyResetSort')) {
+      $('btnDailyResetSort').onclick = function () {
+        store.resetCustomSortRank()
+        showToast('已恢复默认品级顺序')
+        renderDailyView()
+      }
+    }
+
+    bindLootGridDragSort($('dailyLootGrid'), renderDailyView)
+  }
+
+  /**
+   * 为藏品网格绑定原生拖拽排序（自动保存全局价值排位并同步云端）
+   */
+  function bindLootGridDragSort (gridEl, onReordered) {
+    if (!gridEl) return
+    var cards = gridEl.querySelectorAll('[data-sort-item]')
+    if (cards.length < 2) return
+    var visibleIds = []
+    for (var i = 0; i < cards.length; i++) {
+      visibleIds.push(cards[i].getAttribute('data-sort-item'))
+    }
+    var draggedId = null
+
+    function clearDropMarks () {
+      for (var c = 0; c < cards.length; c++) {
+        cards[c].classList.remove('drag-over-before', 'drag-over-after')
+      }
+    }
+
+    for (var idx = 0; idx < cards.length; idx++) {
+      (function (card) {
+        var itemId = card.getAttribute('data-sort-item')
+        card.ondragstart = function (e) {
+          draggedId = itemId
+          window.__deltaLootDragging = true
+          card.classList.add('is-dragging')
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move'
+            e.dataTransfer.setData('text/plain', itemId)
+          }
+        }
+        card.ondragover = function (e) {
+          if (!draggedId || draggedId === itemId) return
+          e.preventDefault()
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move'
+          var rect = card.getBoundingClientRect()
+          var placeAfter = (e.clientX - rect.left) > (rect.width / 2)
+          clearDropMarks()
+          card.classList.add(placeAfter ? 'drag-over-after' : 'drag-over-before')
+        }
+        card.ondragleave = function () {
+          card.classList.remove('drag-over-before', 'drag-over-after')
+        }
+        card.ondrop = function (e) {
+          e.preventDefault()
+          clearDropMarks()
+          if (!draggedId || draggedId === itemId) return
+          var rect = card.getBoundingClientRect()
+          var placeAfter = (e.clientX - rect.left) > (rect.width / 2)
+          if (store.reorderItemsByVisibleList(visibleIds, draggedId, itemId, placeAfter)) {
+            showToast('已保存自定义价值排位')
+            if (typeof onReordered === 'function') onReordered()
+          }
+        }
+        card.ondragend = function () {
+          draggedId = null
+          card.classList.remove('is-dragging')
+          clearDropMarks()
+          window.setTimeout(function () {
+            window.__deltaLootDragging = false
+          }, 80)
+        }
+      })(cards[idx])
     }
   }
 
@@ -1375,9 +1484,10 @@
 
     var effItem = store.getEffectiveItemPrice(itemId, null)
     html += '<div class="form-card" style="margin-bottom:14px;">'
-    html += '  <div style="display:flex; align-items:flex-end; gap:10px;">'
-    html += '    <label class="field" style="flex:1;"><span class="field-label">参考单价（哈夫币，留空则隐藏；接入实时行情后自动同步）</span><input type="number" id="modalItemPrice" class="input-control mono" placeholder="留空表示暂不显示" value="' + (effItem.hasPrice ? effItem.price : '') + '"></label>'
+    html += '  <div style="display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap;">'
+    html += '    <label class="field" style="flex:1; min-width:160px;"><span class="field-label">参考单价（哈夫币，留空则隐藏；接入实时行情后自动同步）</span><input type="number" id="modalItemPrice" class="input-control mono" placeholder="留空表示暂不显示" value="' + (effItem.hasPrice ? effItem.price : '') + '"></label>'
     html += '    <button type="button" class="btn-primary btn-sm" id="btnSaveItemPrice" style="height:36px;">更新单价</button>'
+    html += '    <button type="button" class="btn-secondary btn-sm" id="btnPinItemTop" style="height:36px;" title="排在所有藏品最前面">排到最前面</button>'
     html += '  </div>'
     html += '</div>'
 
@@ -1403,6 +1513,21 @@
         showToast(val > 0 ? ('已更新「' + item.name + '」参考单价') : ('已隐藏「' + item.name + '」单价'))
         closeModal()
         renderActiveView()
+      }
+    }
+
+    if ($('btnPinItemTop')) {
+      $('btnPinItemTop').onclick = function () {
+        var visibleList = weekSummary && weekSummary.items
+          ? weekSummary.items.map(function (x) { return x.itemId })
+          : null
+        if (store.pinItemToTop(itemId, visibleList)) {
+          showToast('已将「' + item.name + '」排到最前面')
+          closeModal()
+          renderActiveView()
+        } else {
+          showToast('「' + item.name + '」已经在最前面了')
+        }
       }
     }
 
