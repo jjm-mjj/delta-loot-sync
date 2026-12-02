@@ -1856,6 +1856,173 @@
           "count": 1
         }
       ]
+    },
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "bringOut": null,
+      "loss": null,
+      "netProfit": null,
+      "officialLootValue": null,
+      "note": "已录 3 局手机截图（3局行动收获合计 5.33M，待补当日官方日报财务）",
+      "combat": {
+        "matches": 3,
+        "extractRate": 67,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": [
+        {
+          "itemId": "15070050001",
+          "count": 1
+        },
+        {
+          "itemId": "15080050010",
+          "count": 1
+        },
+        {
+          "itemId": "15080050032",
+          "count": 1
+        },
+        {
+          "itemId": "15080050042",
+          "count": 1
+        },
+        {
+          "itemId": "15080050069",
+          "count": 1
+        },
+        {
+          "itemId": "ext_gilded_card",
+          "count": 1
+        },
+        {
+          "itemId": "15080050090",
+          "count": 2
+        },
+        {
+          "itemId": "15080050168",
+          "count": 2
+        },
+        {
+          "itemId": "15040010014",
+          "count": 1
+        },
+        {
+          "itemId": "15060040003",
+          "count": 1
+        },
+        {
+          "itemId": "15080050004",
+          "count": 1
+        },
+        {
+          "itemId": "15080050009",
+          "count": 1
+        },
+        {
+          "itemId": "15080050165",
+          "count": 1
+        },
+        {
+          "itemId": "15080050169",
+          "count": 1
+        }
+      ],
+      "matches": [
+        {
+          "fingerprint": "2026-12-01|19:16|AZ3-超临界|757780",
+          "time": "19:16",
+          "map": "AZ3-超临界",
+          "extracted": false,
+          "lootValue": 757780,
+          "items": [
+            {
+              "itemId": "15080050004",
+              "count": 1
+            },
+            {
+              "itemId": "15080050090",
+              "count": 1
+            },
+            {
+              "itemId": "15080050169",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-12-01|19:30|AZ3-超临界|2583496",
+          "time": "19:30",
+          "map": "AZ3-超临界",
+          "extracted": true,
+          "lootValue": 2583496,
+          "items": [
+            {
+              "itemId": "15070050001",
+              "count": 1
+            },
+            {
+              "itemId": "15080050032",
+              "count": 1
+            },
+            {
+              "itemId": "15080050069",
+              "count": 1
+            },
+            {
+              "itemId": "ext_gilded_card",
+              "count": 1
+            },
+            {
+              "itemId": "15040010014",
+              "count": 1
+            },
+            {
+              "itemId": "15060040003",
+              "count": 1
+            },
+            {
+              "itemId": "15080050009",
+              "count": 1
+            },
+            {
+              "itemId": "15080050168",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "fingerprint": "2026-12-01|20:01|AZ3-超临界|1990729",
+          "time": "20:01",
+          "map": "AZ3-超临界",
+          "extracted": true,
+          "lootValue": 1990729,
+          "items": [
+            {
+              "itemId": "15080050010",
+              "count": 1
+            },
+            {
+              "itemId": "15080050042",
+              "count": 1
+            },
+            {
+              "itemId": "15080050090",
+              "count": 1
+            },
+            {
+              "itemId": "15080050165",
+              "count": 1
+            },
+            {
+              "itemId": "15080050168",
+              "count": 1
+            }
+          ]
+        }
+      ]
     }
   },
   "historicalWeeks": {
@@ -1902,6 +2069,6 @@
       "loss": null
     }
   },
-  "dataVersion": 10,
-  "updatedAt": "2026-12-01T06:19:08Z"
+  "dataVersion": 11,
+  "updatedAt": "2026-12-02T01:53:00Z"
 }
