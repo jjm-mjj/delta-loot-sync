@@ -1906,10 +1906,6 @@
           "count": 2
         },
         {
-          "itemId": "15040010014",
-          "count": 1
-        },
-        {
           "itemId": "15060040003",
           "count": 1
         },
@@ -1973,10 +1969,6 @@
             },
             {
               "itemId": "ext_gilded_card",
-              "count": 1
-            },
-            {
-              "itemId": "15040010014",
               "count": 1
             },
             {
@@ -2069,6 +2061,6 @@
       "loss": null
     }
   },
-  "dataVersion": 11,
-  "updatedAt": "2026-12-02T01:53:00Z"
+  "dataVersion": 12,
+  "updatedAt": "2026-12-02T02:25:38Z"
 }
