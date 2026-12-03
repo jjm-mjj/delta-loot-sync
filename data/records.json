@@ -381,7 +381,7 @@
       "date": "2026-11-24",
       "bringOut": 52.9,
       "loss": 14.8,
-      "netProfit": 38.0,
+      "netProfit": 38,
       "officialLootValue": 8.5,
       "note": "已录 33/38 局出货截图（行动收获合计 52.90M，与官方日报 52.9M 严丝合缝对齐）",
       "combat": {
@@ -2015,6 +2015,52 @@
           ]
         }
       ]
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "bringOut": 2.3,
+      "loss": 0.8,
+      "netProfit": 1.5,
+      "officialLootValue": null,
+      "note": "AZ3超临界",
+      "combat": {
+        "matches": 0,
+        "extractRate": null,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": [
+        {
+          "itemId": "15080050012",
+          "count": 1
+        },
+        {
+          "itemId": "15080050135",
+          "count": 2
+        },
+        {
+          "itemId": "15080050009",
+          "count": 2
+        },
+        {
+          "itemId": "15030050006",
+          "count": 1
+        },
+        {
+          "itemId": "15080050168",
+          "count": 1
+        },
+        {
+          "itemId": "15080050131",
+          "count": 1
+        },
+        {
+          "itemId": "15030040003",
+          "count": 1
+        }
+      ]
     }
   },
   "historicalWeeks": {
@@ -2062,5 +2108,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-02T02:25:38Z"
+  "updatedAt": "2026-12-03T07:48:37.352Z",
+  "priceOverrides": {},
+  "customSortRank": {}
 }
