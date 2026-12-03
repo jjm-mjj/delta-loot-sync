@@ -257,6 +257,21 @@
     html += '    </div>'
     html += '  </div>'
 
+    var matchesSubText = '暂无对局记录'
+    if (summary.hasDaily) {
+      if (summary.daysWithMatchesCount === 0) {
+        matchesSubText = '待补录每日局数'
+      } else if (summary.daysWithMatchesCount < summary.daysWithRecordCount) {
+        matchesSubText = '已录 ' + summary.daysWithMatchesCount + '/' + summary.daysWithRecordCount + ' 天局数'
+      } else {
+        var avgDayMatches = Math.round((summary.totalMatches / summary.daysWithMatchesCount) * 10) / 10
+        matchesSubText = '日均 ' + avgDayMatches + ' 局'
+      }
+    }
+    var itemsSubText = summary.totalMatches > 0
+      ? ('均局 ' + (Math.round((summary.totalItemsCount / summary.totalMatches) * 10) / 10) + ' 件')
+      : '本周全部累计'
+
     html += '  <div class="hero-metrics-grid">'
     html += '    <div class="profit-group">'
     html += '      <div class="metric-item"><span class="metric-label">本周带出</span><span class="metric-value sm val-neutral">' + (summary.bringOut !== null ? summary.bringOut + 'M' : '-') + '</span></div>'
@@ -264,7 +279,8 @@
     html += '      <div class="metric-item"><span class="metric-label">本周净收益</span><span class="metric-value ' + netCls + '">' + formatMillion(summary.netProfit) + '</span></div>'
     html += '    </div>'
     html += '    <div class="loot-stats-group">'
-    html += '      <div class="mini-stat-box"><span class="metric-label">带出总件数</span><span class="mini-stat-val">' + summary.totalItemsCount + ' 件</span><span class="mini-stat-sub">本周全部累计</span></div>'
+    html += '      <div class="mini-stat-box"><span class="metric-label">本周对局</span><span class="mini-stat-val">' + (summary.totalMatches > 0 ? (summary.totalMatches + ' 局') : '-') + '</span><span class="mini-stat-sub">' + matchesSubText + '</span></div>'
+    html += '      <div class="mini-stat-box"><span class="metric-label">带出总件数</span><span class="mini-stat-val">' + summary.totalItemsCount + ' 件</span><span class="mini-stat-sub">' + itemsSubText + '</span></div>'
     html += '      <div class="mini-stat-box"><span class="metric-label">藏品去重种类</span><span class="mini-stat-val">' + summary.distinctItemsCount + ' 种</span><span class="mini-stat-sub">' + (summary.distinctItemsCount > 12 ? '已突破官方 12 格' : '完整无截断') + '</span></div>'
     if (summary.hasAnyPrice) {
       html += '      <div class="mini-stat-box"><span class="metric-label">藏品估算总值</span><span class="mini-stat-val val-pos">' + formatPriceWan(summary.totalEstimatedValue) + '</span><span class="mini-stat-sub">含已校准/锁价藏品</span></div>'
@@ -289,8 +305,11 @@
       html += '  <div class="day-pill-top"><span>' + day.weekday + '</span><span class="mono">' + day.shortDate + '</span></div>'
       if (rec) {
         var dCls = rec.netProfit < 0 ? 'val-neg' : 'val-pos'
+        var matchChipHtml = day.matchCount > 0
+          ? ('<span class="day-pill-matches mono">' + day.matchCount + ' 局</span>')
+          : '<span class="day-pill-matches muted">未录局数</span>'
         html += '  <div class="day-pill-net ' + dCls + '">' + formatMillion(rec.netProfit) + '</div>'
-        html += '  <div class="day-pill-count">' + day.itemCount + ' 件藏品</div>'
+        html += '  <div class="day-pill-count">' + matchChipHtml + ' · ' + day.itemCount + ' 件</div>'
       } else {
         html += '  <div class="day-pill-net" style="color: var(--text-muted)">-</div>'
         html += '  <div class="day-pill-count">点击补录</div>'
@@ -384,7 +403,7 @@
       var isActive = wk.weekStart === summary.weekStart
       var valCls = wk.netProfit === null ? '' : (wk.netProfit < 0 ? 'val-neg' : 'val-pos')
       var footText = wk.hasDaily
-        ? ('已录 ' + wk.days.filter(function (x) { return !!x.record }).length + ' 天 · ' + wk.totalItemsCount + ' 件')
+        ? ('已录 ' + wk.daysWithRecordCount + ' 天' + (wk.totalMatches > 0 ? (' · ' + wk.totalMatches + ' 局') : '') + ' · ' + wk.totalItemsCount + ' 件')
         : (wk.isHistoricalOnly ? '历史周净收益' : '暂无记录')
       html += '<button type="button" class="cal-card ' + (isActive ? 'active' : '') + '" data-select-week="' + wk.weekStart + '">'
       html += '  <div class="cal-card-top"><span class="cal-date-range">' + wk.label + '</span><span class="cal-week-num">第' + wk.weekNum + '周</span></div>'
@@ -551,10 +570,12 @@
       for (var i = 0; i < list.length; i++) {
         var r = list[i]
         var countSum = (r.items || []).reduce(function (s, x) { return s + (Number(x.count) || 0) }, 0)
+        var dayMatches = store.getDayMatchCount(r)
+        var matchSubStr = dayMatches > 0 ? (dayMatches + ' 局') : '未录局数'
         var isAct = current && current.date === r.date
         var nCls = r.netProfit < 0 ? 'val-neg' : 'val-pos'
         html += '<button type="button" class="daily-list-item ' + (isAct ? 'active' : '') + '" data-pick-day="' + r.date + '">'
-        html += '  <div><div class="mono" style="font-weight: 600; font-size: 13px;">' + r.date + '</div><div style="font-size: 11px; color: var(--text-muted);">第' + r.weekNum + '周 · ' + countSum + ' 件藏品</div></div>'
+        html += '  <div><div class="mono" style="font-weight: 600; font-size: 13px;">' + r.date + '</div><div style="font-size: 11px; color: var(--text-muted);">第' + r.weekNum + '周 · ' + matchSubStr + ' · ' + countSum + ' 件</div></div>'
         html += '  <div class="mono ' + nCls + '" style="font-weight: 700;">' + formatMillion(r.netProfit) + '</div>'
         html += '</button>'
       }
@@ -608,16 +629,29 @@
       html += '  </div>'
       html += '</div>'
 
-      html += '<div class="profit-group" style="margin-top: 16px;">'
+      var curMatchCount = store.getDayMatchCount(current)
+      var detailMatchCount = (current.matches && current.matches.length) || 0
+      html += '<div class="profit-group daily-profit-group" style="margin-top: 16px;">'
       html += '  <div class="metric-item"><span class="metric-label">当日带出价值</span><span class="metric-value sm">' + (current.bringOut !== null ? current.bringOut + 'M' : '-') + '</span></div>'
       html += '  <div class="metric-item"><span class="metric-label">当日亏损价值</span><span class="metric-value sm val-neg">' + (current.loss !== null ? current.loss + 'M' : '-') + '</span></div>'
       html += '  <div class="metric-item"><span class="metric-label">当日净收益</span><span class="metric-value ' + cNetCls + '">' + formatMillion(current.netProfit) + '</span></div>'
+      html += '  <div class="metric-item">'
+      html += '    <span class="metric-label">当日对局数</span>'
+      if (curMatchCount > 0) {
+        html += '    <span class="metric-value sm val-neutral">' + curMatchCount + ' 局</span>'
+        if (detailMatchCount > 0 && detailMatchCount !== curMatchCount) {
+          html += '    <span class="metric-sub">已录明细 ' + detailMatchCount + ' 局</span>'
+        }
+      } else {
+        html += '    <button type="button" class="metric-fill-btn" id="btnQuickFillMatches">未录入 · 点击补填</button>'
+      }
+      html += '  </div>'
       html += '</div>'
 
       var cb = current.combat || {}
-      if (cb.matches || cb.extractRate !== null || cb.kills || cb.weapon) {
+      var hasExtraCombat = (cb.extractRate !== null && cb.extractRate !== undefined) || cb.kills || cb.weapon
+      if (hasExtraCombat) {
         html += '<div class="combat-strip">'
-        if (cb.matches) html += '<div class="combat-cell"><span>总对局数</span><strong class="mono">' + cb.matches + ' 局</strong></div>'
         if (cb.extractRate !== null && cb.extractRate !== undefined) html += '<div class="combat-cell"><span>撤离率</span><strong class="mono val-pos">' + cb.extractRate + '%</strong></div>'
         if (cb.kills) html += '<div class="combat-cell"><span>总击败数</span><strong class="mono">' + cb.kills + ' 个</strong></div>'
         if (cb.weapon) html += '<div class="combat-cell"><span>本命枪械</span><strong>' + escapeHtml(cb.weapon) + '</strong></div>'
@@ -896,6 +930,9 @@
     if ($('btnEditCurrentDay')) {
       $('btnEditCurrentDay').onclick = function () { openDrawer(current.date) }
     }
+    if ($('btnQuickFillMatches')) {
+      $('btnQuickFillMatches').onclick = function () { openDrawer(current.date, { focusMatches: true }) }
+    }
     if ($('btnAddItemsForDay')) {
       $('btnAddItemsForDay').onclick = function () { openDrawer(current.date) }
     }
@@ -1102,7 +1139,7 @@
     var html = ''
     // KPI 栏
     html += '<div class="kpi-grid">'
-    html += '  <div class="kpi-card"><span class="kpi-title">生涯累计净收益</span><span class="kpi-val val-pos">' + formatMillion(stats.totalNetProfit) + '</span><span class="kpi-sub">已统计 ' + stats.activeWeeksCount + ' 个活跃周</span></div>'
+    html += '  <div class="kpi-card"><span class="kpi-title">生涯累计净收益</span><span class="kpi-val val-pos">' + formatMillion(stats.totalNetProfit) + '</span><span class="kpi-sub">已统计 ' + stats.activeWeeksCount + ' 个活跃周' + (stats.totalMatches > 0 ? (' · 累计 ' + stats.totalMatches + ' 局') : '') + '</span></div>'
     html += '  <div class="kpi-card"><span class="kpi-title">已记明细藏品总数</span><span class="kpi-val">' + stats.totalItems + ' 件</span><span class="kpi-sub">其中大红 ' + stats.totalRedItems + ' 件 · ' + stats.distinctRecorded + ' 种</span></div>'
     html += '  <div class="kpi-card"><span class="kpi-title">单周巅峰收益</span><span class="kpi-val val-pos">' + (stats.bestWeek ? formatMillion(stats.bestWeek.netProfit) : '-') + '</span><span class="kpi-sub">' + (stats.bestWeek ? ('第' + stats.bestWeek.weekNum + '周 (' + stats.bestWeek.label + ')') : '暂无') + '</span></div>'
     html += '  <div class="kpi-card"><span class="kpi-title">出货最多藏品</span><span class="kpi-val" style="font-size:18px;">' + (stats.mostFrequent ? escapeHtml(stats.mostFrequent.item.name) : '-') + '</span><span class="kpi-sub">' + (stats.mostFrequent ? ('累计带出 x' + stats.mostFrequent.count) : '暂无明细') + '</span></div>'
@@ -1250,7 +1287,7 @@
   /* =========================================================
    * 右侧滑出录入抽屉（Drawer）
    * =======================================================*/
-  function openDrawer (dateStr) {
+  function openDrawer (dateStr, options) {
     var targetDate = dateStr || store.getTodayStr()
     var existing = store.getDayRecord(targetDate)
     ui.drawerEditingDate = existing ? existing.date : null
@@ -1264,7 +1301,7 @@
       $('inputNetProfit').value = existing.netProfit !== null && existing.netProfit !== undefined ? existing.netProfit : ''
       $('inputOfficialLootVal').value = existing.officialLootValue !== null && existing.officialLootValue !== undefined ? existing.officialLootValue : ''
       $('inputNote').value = existing.note || ''
-      $('inputMatches').value = (existing.combat && existing.combat.matches) || ''
+      $('inputMatches').value = store.getDayMatchCount(existing) || ''
       $('inputExtractRate').value = (existing.combat && existing.combat.extractRate !== null && existing.combat.extractRate !== undefined) ? existing.combat.extractRate : ''
       $('inputKills').value = (existing.combat && existing.combat.kills) || ''
       $('inputWeapon').value = (existing.combat && existing.combat.weapon) || ''
@@ -1298,6 +1335,15 @@
     $('drawerBackdrop').classList.add('open')
     $('recordDrawer').classList.add('open')
     $('recordDrawer').setAttribute('aria-hidden', 'false')
+    if (options && options.focusMatches) {
+      window.setTimeout(function () {
+        var inp = $('inputMatches')
+        if (inp) {
+          inp.focus()
+          if (typeof inp.select === 'function') inp.select()
+        }
+      }, 180)
+    }
   }
 
   function blurIfInside (container) {

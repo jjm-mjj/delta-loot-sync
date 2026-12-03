@@ -140,8 +140,8 @@
             <input type="number" step="0.1" id="inputNetProfit" class="input-control mono" placeholder="自动计算">
           </label>
           <label class="field">
-            <span class="field-label">官方藏品总值 (M·选填)</span>
-            <input type="number" step="0.1" id="inputOfficialLootVal" class="input-control mono" placeholder="如 8.5">
+            <span class="field-label">当日对局数 (局)</span>
+            <input type="number" min="0" id="inputMatches" class="input-control mono" placeholder="如 12">
           </label>
           <label class="field">
             <span class="field-label">今日备注（选填）</span>
@@ -150,11 +150,11 @@
         </div>
 
         <details class="combat-collapse">
-          <summary>战斗数据（选填，不填不影响周报）</summary>
+          <summary>更多战斗与官方数据（选填，不填不影响周报）</summary>
           <div class="combat-grid">
             <label class="field">
-              <span class="field-label">对局数</span>
-              <input type="number" min="0" id="inputMatches" class="input-control mono" placeholder="0">
+              <span class="field-label">官方藏品总值 (M)</span>
+              <input type="number" step="0.1" id="inputOfficialLootVal" class="input-control mono" placeholder="如 8.5">
             </label>
             <label class="field">
               <span class="field-label">撤离率 (%)</span>

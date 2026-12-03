@@ -449,8 +449,8 @@ button {
 
 .hero-metrics-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 20px;
+  grid-template-columns: 1.12fr 1.38fr;
+  gap: 16px;
   align-items: stretch;
 }
 
@@ -464,11 +464,39 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.daily-profit-group {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .metric-item {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 4px;
+}
+
+.metric-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.metric-fill-btn {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.metric-fill-btn:hover {
+  border-color: rgba(34, 229, 139, 0.55);
+  background: rgba(34, 229, 139, 0.08);
+  color: var(--accent-green);
 }
 
 .metric-label {
@@ -502,12 +530,12 @@ button {
 
 .loot-stats-group {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .mini-stat-box {
-  padding: 14px 16px;
+  padding: 14px 13px;
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -522,6 +550,7 @@ button {
   font-size: 20px;
   font-weight: 700;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .mini-stat-sub {
@@ -582,6 +611,16 @@ button {
   font-size: 11px;
   color: var(--text-muted);
   margin-top: 2px;
+}
+
+.day-pill-matches {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.day-pill-matches.muted {
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
 /* 板块标题行与工具条 */
@@ -2091,6 +2130,12 @@ button {
 }
 
 /* 响应式适配 */
+@media (max-width: 1100px) {
+  .hero-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-metrics-grid,
   .career-charts-row,
@@ -2151,8 +2196,13 @@ button {
     gap: 10px;
   }
 
+  .daily-profit-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
   .loot-stats-group {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 

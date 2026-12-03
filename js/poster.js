@@ -103,7 +103,10 @@
 
     ctx.fillStyle = '#8c98a8'
     ctx.font = '15px "JetBrains Mono", monospace'
-    ctx.fillText('统计周期  ' + weekSummary.label + '   ·   共带出 ' + weekSummary.distinctItemsCount + ' 种 / ' + weekSummary.totalItemsCount + ' 件藏品', padX, 110)
+    var posterSub = '统计周期  ' + weekSummary.label +
+      (weekSummary.totalMatches > 0 ? ('   ·   共打 ' + weekSummary.totalMatches + ' 局') : '') +
+      '   ·   共带出 ' + weekSummary.distinctItemsCount + ' 种 / ' + weekSummary.totalItemsCount + ' 件藏品'
+    ctx.fillText(posterSub, padX, 110)
 
     // 收益总览卡片
     drawRoundedRect(ctx, padX, 134, width - padX * 2, 92, 14)

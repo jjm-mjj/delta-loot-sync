@@ -600,6 +600,17 @@
   }
 
   /**
+   * 获取单日有效对局数（优先采用已录入的 combat.matches，其次回退到单局明细数组长度）
+   */
+  function getDayMatchCount (rec) {
+    if (!rec) return 0
+    var combatMatches = Number(rec.combat && rec.combat.matches) || 0
+    if (combatMatches > 0) return combatMatches
+    if (Array.isArray(rec.matches) && rec.matches.length) return rec.matches.length
+    return 0
+  }
+
+  /**
    * 获取任意周的聚合周报数据
    */
   function getWeekSummary (weekStartStr) {
@@ -618,6 +629,9 @@
     var itemAgg = {}
     var totalItemsCount = 0
     var redItemsCount = 0
+    var totalMatches = 0
+    var daysWithRecordCount = 0
+    var daysWithMatchesCount = 0
     var officialLootSum = 0
     var hasOfficialLoot = false
 
@@ -625,8 +639,14 @@
       var dateStr = addDays(weekStartStr, i)
       var rec = dailyMap[dateStr] || null
       var dayCount = 0
+      var dayMatches = getDayMatchCount(rec)
       if (rec) {
         hasDaily = true
+        daysWithRecordCount++
+        if (dayMatches > 0) {
+          totalMatches += dayMatches
+          daysWithMatchesCount++
+        }
         if (rec.bringOut !== null && rec.bringOut !== undefined && rec.bringOut !== '') {
           bringOutSum += Number(rec.bringOut) || 0
           hasBringOut = true
@@ -690,7 +710,8 @@
         shortDate: formatShortDate(dateStr),
         weekday: weekdayNames[i],
         record: rec,
-        itemCount: dayCount
+        itemCount: dayCount,
+        matchCount: dayMatches
       })
     }
 
@@ -733,6 +754,9 @@
       netProfit: finalNet,
       totalItemsCount: totalItemsCount,
       redItemsCount: redItemsCount,
+      totalMatches: totalMatches,
+      daysWithRecordCount: daysWithRecordCount,
+      daysWithMatchesCount: daysWithMatchesCount,
       distinctItemsCount: itemsList.length,
       hasAnyPrice: hasAnyPrice,
       totalEstimatedValue: totalEstimatedValue,
@@ -1100,9 +1124,11 @@
     var itemStats = {}
     var totalItems = 0
     var totalRedItems = 0
+    var totalMatches = 0
 
     Object.keys(dailyMap).forEach(function (dateStr) {
       var rec = dailyMap[dateStr]
+      totalMatches += getDayMatchCount(rec)
       var list = rec.items || []
       for (var k = 0; k < list.length; k++) {
         var entry = list[k]
@@ -1147,6 +1173,7 @@
       bestWeek: bestWeek,
       totalItems: totalItems,
       totalRedItems: totalRedItems,
+      totalMatches: totalMatches,
       distinctRecorded: topItems.length,
       mostFrequent: topItems[0] || null,
       mostValuable: mostValuable,
@@ -1412,6 +1439,7 @@
     getCalendarWeeks: getCalendarWeeks,
     getInitialWeekStart: getInitialWeekStart,
     getAllDailyRecords: getAllDailyRecords,
+    getDayMatchCount: getDayMatchCount,
     getDayRecord: getDayRecord,
     saveDayRecord: saveDayRecord,
     deleteDayRecord: deleteDayRecord,
