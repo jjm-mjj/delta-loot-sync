@@ -640,12 +640,13 @@
     "name": "雷斯的留声机",
     "grade": 6,
     "category": "工艺藏品",
-    "price": 1280000,
+    "price": 1282036,
     "size": "2x3",
     "pinyin": "lsdlsj",
     "source": "零号大坝 / 长弓溪谷 / 巴克什 / 航天基地高价值容器",
     "desc": "这段旋律经久不衰，被人们铭记于心。",
-    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050120.png"
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050120.png",
+    "priceUpdatedAt": "2026-01-10 15:19"
   },
   {
     "id": "15030050004",
