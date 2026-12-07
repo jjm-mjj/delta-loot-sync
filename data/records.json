@@ -2299,6 +2299,10 @@
       },
       "items": [
         {
+          "itemId": "15010050001",
+          "count": 1
+        },
+        {
           "itemId": "ext_gilded_card",
           "count": 1
         },
@@ -2312,7 +2316,7 @@
         },
         {
           "itemId": "15080050135",
-          "count": 1
+          "count": 2
         },
         {
           "itemId": "15030050003",
@@ -2327,11 +2331,23 @@
           "count": 1
         },
         {
+          "itemId": "15080050015",
+          "count": 1
+        },
+        {
           "itemId": "15080050002",
           "count": 1
         },
         {
           "itemId": "15080050137",
+          "count": 1
+        },
+        {
+          "itemId": "custom_1796657322274",
+          "count": 2
+        },
+        {
+          "itemId": "custom_1796657331422",
           "count": 1
         }
       ]
@@ -2382,7 +2398,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-07T15:28:51.422Z",
+  "updatedAt": "2026-12-07T15:29:04.228Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
