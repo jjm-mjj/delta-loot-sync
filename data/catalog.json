@@ -406,6 +406,18 @@
     "pinyin": "bxssmzcxt"
   },
   {
+    "id": "15080050166",
+    "name": "印象派名画",
+    "grade": 6,
+    "category": "工艺藏品",
+    "price": 2055913,
+    "size": "3x3",
+    "pinyin": "yxpmh",
+    "source": "航天基地 / 长弓溪谷 / 高价值容器",
+    "desc": "一幅享誉艺术界的印象派名画，艺术家运用强烈的色彩与大胆的笔触将阿萨拉的独特风光定格。",
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050166.png"
+  },
+  {
     "id": "15080050030",
     "name": "曼德尔超算单元",
     "grade": 6,
