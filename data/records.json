@@ -2065,6 +2065,52 @@
           "count": 1
         }
       ]
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "bringOut": null,
+      "loss": null,
+      "netProfit": 0,
+      "officialLootValue": null,
+      "note": "",
+      "combat": {
+        "matches": 0,
+        "extractRate": null,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": [
+        {
+          "itemId": "15030050014",
+          "count": 1
+        },
+        {
+          "itemId": "ext_gilded_card",
+          "count": 2
+        },
+        {
+          "itemId": "15080050178",
+          "count": 1
+        },
+        {
+          "itemId": "15080050131",
+          "count": 2
+        },
+        {
+          "itemId": "15080050042",
+          "count": 1
+        },
+        {
+          "itemId": "15080050069",
+          "count": 1
+        },
+        {
+          "itemId": "15030050012",
+          "count": 1
+        }
+      ]
     }
   },
   "historicalWeeks": {
@@ -2112,7 +2158,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-03T08:37:40.890Z",
+  "updatedAt": "2026-12-07T06:27:56.687Z",
   "priceOverrides": {},
   "customSortRank": {}
 }
