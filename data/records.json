@@ -82,6 +82,19 @@
       "source": "手动添加",
       "desc": "玩家自定义新增的高价值藏品",
       "isCustom": true
+    },
+    {
+      "id": "custom_1796657454076",
+      "name": "小王",
+      "grade": 5,
+      "category": "自定义藏品",
+      "price": 100000,
+      "size": "1x1",
+      "pic": "",
+      "pinyin": "",
+      "source": "手动添加",
+      "desc": "玩家自定义新增的高价值藏品",
+      "isCustom": true
     }
   ],
   "dailyRecords": {
@@ -2419,7 +2432,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-07T15:29:59.880Z",
+  "updatedAt": "2026-12-07T15:30:54.076Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
