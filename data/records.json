@@ -2177,7 +2177,40 @@
         "operator": "",
         "weapon": ""
       },
-      "items": []
+      "items": [
+        {
+          "itemId": "15080050030",
+          "count": 1
+        },
+        {
+          "itemId": "15080050014",
+          "count": 1
+        },
+        {
+          "itemId": "15030050018",
+          "count": 2
+        },
+        {
+          "itemId": "15080050042",
+          "count": 1
+        },
+        {
+          "itemId": "15070040003",
+          "count": 1
+        },
+        {
+          "itemId": "15070050001",
+          "count": 1
+        },
+        {
+          "itemId": "15080050167",
+          "count": 2
+        },
+        {
+          "itemId": "15080050069",
+          "count": 1
+        }
+      ]
     }
   },
   "historicalWeeks": {
@@ -2225,7 +2258,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-07T06:41:59.883Z",
+  "updatedAt": "2026-12-07T06:43:06.115Z",
   "priceOverrides": {},
   "customSortRank": {}
 }
