@@ -624,18 +624,6 @@
     "priceUpdatedAt": "2026-01-10 15:19"
   },
   {
-    "id": "ext_plasma_cutter",
-    "name": "等离子切割机",
-    "grade": 6,
-    "category": "工具材料",
-    "price": 1280000,
-    "size": "2x1",
-    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050224.png",
-    "source": "零号大坝 / 航天基地工业区",
-    "desc": "便携式高能工业级等离子金属切割设备。",
-    "pinyin": "dlzqgj"
-  },
-  {
     "id": "15080050120",
     "name": "雷斯的留声机",
     "grade": 6,
@@ -647,6 +635,18 @@
     "desc": "这段旋律经久不衰，被人们铭记于心。",
     "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050120.png",
     "priceUpdatedAt": "2026-01-10 15:19"
+  },
+  {
+    "id": "ext_plasma_cutter",
+    "name": "等离子切割机",
+    "grade": 6,
+    "category": "工具材料",
+    "price": 1280000,
+    "size": "2x1",
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050224.png",
+    "source": "零号大坝 / 航天基地工业区",
+    "desc": "便携式高能工业级等离子金属切割设备。",
+    "pinyin": "dlzqgj"
   },
   {
     "id": "15030050004",
@@ -866,6 +866,18 @@
     "source": "长弓溪谷-钻石皇后酒店,航天基地-核心区",
     "desc": "一整根金条，可以拿去卖钱。",
     "priceUpdatedAt": "2026-01-10 15:19"
+  },
+  {
+    "id": "15080050151",
+    "name": "潮汐监狱地图-4",
+    "grade": 6,
+    "category": "资料情报",
+    "price": 323000,
+    "size": "2x1",
+    "pinyin": "cxjydt4",
+    "source": "潮汐监狱-绝密",
+    "desc": "潮汐监狱地图系列第四部分，记录监狱关键区域构造的高价值情报大红藏品。",
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050151.png"
   },
   {
     "id": "15070050001",
