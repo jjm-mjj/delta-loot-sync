@@ -2161,6 +2161,23 @@
           "count": 1
         }
       ]
+    },
+    "2026-12-06": {
+      "date": "2026-12-06",
+      "bringOut": null,
+      "loss": null,
+      "netProfit": 0,
+      "officialLootValue": null,
+      "note": "",
+      "combat": {
+        "matches": 0,
+        "extractRate": null,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": []
     }
   },
   "historicalWeeks": {
@@ -2208,7 +2225,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-07T06:41:36.890Z",
+  "updatedAt": "2026-12-07T06:41:59.883Z",
   "priceOverrides": {},
   "customSortRank": {}
 }
