@@ -410,12 +410,13 @@
     "name": "印象派名画",
     "grade": 6,
     "category": "工艺藏品",
-    "price": 2055913,
+    "price": 2105569,
     "size": "3x3",
     "pinyin": "yxpmh",
     "source": "航天基地 / 长弓溪谷 / 高价值容器",
     "desc": "一幅享誉艺术界的印象派名画，艺术家运用强烈的色彩与大胆的笔触将阿萨拉的独特风光定格。",
-    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050166.png"
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050166.png",
+    "priceUpdatedAt": "2026-01-10 15:19"
   },
   {
     "id": "15080050030",
@@ -884,12 +885,13 @@
     "name": "潮汐监狱地图-4",
     "grade": 6,
     "category": "资料情报",
-    "price": 323000,
+    "price": 310249,
     "size": "2x1",
     "pinyin": "cxjydt4",
     "source": "潮汐监狱-绝密",
     "desc": "潮汐监狱地图系列第四部分，记录监狱关键区域构造的高价值情报大红藏品。",
-    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050151.png"
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050151.png",
+    "priceUpdatedAt": "2026-01-10 15:19"
   },
   {
     "id": "15070050001",
