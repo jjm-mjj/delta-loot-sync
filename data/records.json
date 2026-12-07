@@ -108,6 +108,19 @@
       "source": "手动添加",
       "desc": "玩家自定义新增的高价值藏品",
       "isCustom": true
+    },
+    {
+      "id": "custom_1796657490659",
+      "name": "监狱地图3",
+      "grade": 5,
+      "category": "自定义藏品",
+      "price": 80000,
+      "size": "1x1",
+      "pic": "",
+      "pinyin": "",
+      "source": "手动添加",
+      "desc": "玩家自定义新增的高价值藏品",
+      "isCustom": true
     }
   ],
   "dailyRecords": {
@@ -2445,7 +2458,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-07T15:31:19.906Z",
+  "updatedAt": "2026-12-07T15:31:30.659Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
