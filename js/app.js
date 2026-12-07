@@ -216,7 +216,10 @@
       if (ui.weeklySortBy === 'name') return a.item.name.localeCompare(b.item.name, 'zh-CN')
       if (wDiff !== 0) return wDiff
       if (a.hasPrice && b.hasPrice && b.totalValue !== a.totalValue) return b.totalValue - a.totalValue
-      return b.count - a.count
+      var pDiff = (Number(b.item && b.item.price) || 0) - (Number(a.item && a.item.price) || 0)
+      if (pDiff !== 0) return pDiff
+      if (b.count !== a.count) return b.count - a.count
+      return String((a.item && a.item.name) || '').localeCompare(String((b.item && b.item.name) || ''), 'zh-CN')
     })
 
     var statusTagHtml = ''
@@ -326,7 +329,7 @@
     html += '      <h2 class="section-title">本周完整藏品带出</h2>'
     html += '      <span class="mini-badge">共 ' + summary.distinctItemsCount + ' 种 · ' + summary.totalItemsCount + ' 件</span>'
     if (ui.weeklySortBy === 'grade' && filtered.length > 1) {
-      html += '      <span class="mini-badge" style="color:var(--accent-green);">支持拖拽排序</span>'
+      html += '      <span class="mini-badge" style="color:var(--accent-green);">房卡置顶 · 3×3优先 · 可拖拽微调</span>'
     }
     html += '    </div>'
     html += '    <div class="section-controls">'
@@ -337,8 +340,9 @@
     html += '        <button type="button" class="pill ' + (ui.weeklyFilterGrade === '5' ? 'active' : '') + '" data-grade="5">大金</button>'
     html += '        <button type="button" class="pill ' + (ui.weeklyFilterGrade === '4' ? 'active' : '') + '" data-grade="4">紫及以下</button>'
     html += '      </div>'
+    var hasCustomRank = Boolean(store.hasCustomSortRank && store.hasCustomSortRank())
     html += '      <select id="weeklySortSelect" class="select-compact" aria-label="排序方式">'
-    html += '        <option value="grade" ' + (ui.weeklySortBy === 'grade' ? 'selected' : '') + '>自定义 / 品级排序</option>'
+    html += '        <option value="grade" ' + (ui.weeklySortBy === 'grade' ? 'selected' : '') + '>' + (hasCustomRank ? '自定义 / 智能排序' : '智能排序 (房卡 > 格数)') + '</option>'
     if (summary.hasAnyPrice) {
       html += '        <option value="value" ' + (ui.weeklySortBy === 'value' ? 'selected' : '') + '>按总估值排序</option>'
       html += '        <option value="price" ' + (ui.weeklySortBy === 'price' ? 'selected' : '') + '>按单价排序</option>'
@@ -346,8 +350,8 @@
     html += '        <option value="count" ' + (ui.weeklySortBy === 'count' ? 'selected' : '') + '>按数量排序</option>'
     html += '        <option value="name" ' + (ui.weeklySortBy === 'name' ? 'selected' : '') + '>按名称排序</option>'
     html += '      </select>'
-    if (ui.weeklySortBy === 'grade' && store.hasCustomSortRank && store.hasCustomSortRank()) {
-      html += '      <button type="button" class="btn-ghost btn-sm" id="btnResetSortRank" title="恢复默认品级顺序">重置排序</button>'
+    if (ui.weeklySortBy === 'grade' && hasCustomRank) {
+      html += '      <button type="button" class="btn-ghost btn-sm" id="btnResetSortRank" title="清除手动拖拽偏移，一键按「房卡置顶 · 3×3优先 · 按格数」重新格式化排序">一键按规则重排</button>'
     }
     html += '      <div class="search-wrap" style="width: 170px;">'
     html += '        <svg class="search-icon" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L16.5 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
@@ -491,7 +495,7 @@
     if ($('btnResetSortRank')) {
       $('btnResetSortRank').onclick = function () {
         store.resetCustomSortRank()
-        showToast('已恢复默认品级顺序')
+        showToast('已按「房卡置顶 · 3×3优先 · 格子数」一键重排')
         renderWeeklyView()
       }
     }
@@ -606,7 +610,10 @@
         if (a.hasPrice && b.hasPrice && (b.count * b.unitPrice) !== (a.count * a.unitPrice)) {
           return (b.count * b.unitPrice) - (a.count * a.unitPrice)
         }
-        return b.count - a.count
+        var pDiff = (Number(b.item && b.item.price) || 0) - (Number(a.item && a.item.price) || 0)
+        if (pDiff !== 0) return pDiff
+        if (b.count !== a.count) return b.count - a.count
+        return String((a.item && a.item.name) || '').localeCompare(String((b.item && b.item.name) || ''), 'zh-CN')
       })
       var dayTotalCount = curItems.reduce(function (s, x) { return s + x.count }, 0)
       var dayHasAnyPrice = curItems.some(function (x) { return x.hasPrice })
@@ -678,7 +685,7 @@
         html += '  <div class="section-header">'
         html += '    <div class="section-title-wrap"><h3 class="section-title" style="font-size:15px;">当日带出全部藏品</h3><span class="mini-badge">共 ' + curItems.length + ' 种 · ' + dayTotalCount + ' 件' + dayEstBadge + officialValBadge + '</span>' + (canDragDaily ? '<span class="mini-badge" style="color:var(--accent-green);">可拖拽调整全局价值顺位</span>' : '') + '</div>'
         if (canDragDaily && store.hasCustomSortRank && store.hasCustomSortRank()) {
-          html += '    <div class="section-controls"><button type="button" class="btn-ghost btn-sm" id="btnDailyResetSort">重置排序</button></div>'
+          html += '    <div class="section-controls"><button type="button" class="btn-ghost btn-sm" id="btnDailyResetSort" title="清除手动拖拽偏移，一键按规则重新排序">一键按规则重排</button></div>'
         }
         html += '  </div>'
         if (!curItems.length) {
@@ -729,6 +736,8 @@
           }).sort(function (a, b) {
             var wDiff = store.getItemSortWeight(b.item) - store.getItemSortWeight(a.item)
             if (wDiff !== 0) return wDiff
+            var pDiff = (Number(b.item && b.item.price) || 0) - (Number(a.item && a.item.price) || 0)
+            if (pDiff !== 0) return pDiff
             return b.count - a.count
           })
           var hasRed = sortedMItems.some(function (x) { return x.grade >= 6 })
@@ -970,7 +979,7 @@
     if ($('btnDailyResetSort')) {
       $('btnDailyResetSort').onclick = function () {
         store.resetCustomSortRank()
-        showToast('已恢复默认品级顺序')
+        showToast('已按「房卡置顶 · 3×3优先 · 格子数」一键重排')
         renderDailyView()
       }
     }
@@ -1365,6 +1374,12 @@
     var listEl = $('selectedItemsList')
     var ids = Object.keys(ui.drawerItems).filter(function (id) {
       return ui.drawerItems[id] && ui.drawerItems[id].count > 0
+    }).sort(function (idA, idB) {
+      var itemA = store.getItemById(idA)
+      var itemB = store.getItemById(idB)
+      var wDiff = store.getItemSortWeight(itemB) - store.getItemSortWeight(itemA)
+      if (wDiff !== 0) return wDiff
+      return (Number(itemB && itemB.price) || 0) - (Number(itemA && itemA.price) || 0)
     })
     var totalCount = ids.reduce(function (sum, id) {
       return sum + ui.drawerItems[id].count

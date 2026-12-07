@@ -442,16 +442,29 @@
     return Boolean(item && (item.category === '钥匙房卡' || item.category === '密钥藏品'))
   }
 
+  /**
+   * 计算物品尺寸权重：3x3 核心大件优先（2000，高于一般 12 格），其余按格子数 * 100
+   */
+  function getItemSizeScore (item) {
+    var raw = String((item && item.size) || '1x1').trim().toLowerCase()
+    var m = raw.match(/^(\d+)\s*[x×*]\s*(\d+)$/)
+    if (!m) return 100
+    var w = Number(m[1]) || 1
+    var h = Number(m[2]) || 1
+    if (w === 3 && h === 3) return 2000
+    var cells = Math.max(1, w * h)
+    return Math.min(1900, cells * 100)
+  }
+
   function getBaseSortWeight (item) {
     var g = Number(item && item.grade) || 0
-    if (g >= 7) return 70000
     if (isKeycardItem(item)) {
-      if (g >= 6) return 62000
-      if (g === 5) return 58000
-      if (g === 4) return 56000
-      return g * 1000 + 200
+      if (g >= 6) return 86000
+      if (g === 5) return 85000
+      if (g === 4) return 84000
+      return 80000 + g * 100
     }
-    return g * 10000
+    return g * 10000 + getItemSizeScore(item)
   }
 
   function getItemSortWeight (item) {
@@ -725,8 +738,10 @@
       var wDiff = getItemSortWeight(b.item) - getItemSortWeight(a.item)
       if (wDiff !== 0) return wDiff
       if (a.hasPrice && b.hasPrice && b.totalValue !== a.totalValue) return b.totalValue - a.totalValue
+      var pDiff = (Number(b.item && b.item.price) || 0) - (Number(a.item && a.item.price) || 0)
+      if (pDiff !== 0) return pDiff
       if (b.count !== a.count) return b.count - a.count
-      return (b.item.price || 0) - (a.item.price || 0)
+      return String((a.item && a.item.name) || '').localeCompare(String((b.item && b.item.name) || ''), 'zh-CN')
     })
 
     var hasAnyPrice = itemsList.some(function (cur) { return cur.hasPrice })
@@ -864,6 +879,15 @@
     }
     Object.keys(merged).forEach(function (id) {
       cleanItems.push(merged[id])
+    })
+    cleanItems.sort(function (a, b) {
+      var itemA = getItemById(a.itemId)
+      var itemB = getItemById(b.itemId)
+      var wDiff = getItemSortWeight(itemB) - getItemSortWeight(itemA)
+      if (wDiff !== 0) return wDiff
+      var pDiff = (Number(itemB && itemB.price) || 0) - (Number(itemA && itemA.price) || 0)
+      if (pDiff !== 0) return pDiff
+      return (Number(b.count) || 0) - (Number(a.count) || 0)
     })
 
     var bringOut = dayData.bringOut === '' || dayData.bringOut === null || dayData.bringOut === undefined
@@ -1428,6 +1452,8 @@
     getAllItems: getAllItems,
     getItemById: getItemById,
     isKeycardItem: isKeycardItem,
+    getItemSizeScore: getItemSizeScore,
+    getBaseSortWeight: getBaseSortWeight,
     getItemSortWeight: getItemSortWeight,
     hasCustomSortRank: hasCustomSortRank,
     resetCustomSortRank: resetCustomSortRank,
