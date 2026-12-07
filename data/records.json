@@ -4,7 +4,21 @@
     "playerName": "烽火干员",
     "seasonStart": "2026-08-24"
   },
-  "customItems": [],
+  "customItems": [
+    {
+      "id": "custom_1796657050582",
+      "name": "Relingk2.0脑机数据",
+      "grade": 5,
+      "category": "自定义藏品",
+      "price": 50000,
+      "size": "1x1",
+      "pic": "",
+      "pinyin": "",
+      "source": "手动添加",
+      "desc": "玩家自定义新增的高价值藏品",
+      "isCustom": true
+    }
+  ],
   "dailyRecords": {
     "2026-11-23": {
       "date": "2026-11-23",
@@ -2262,7 +2276,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-07T06:47:48.046Z",
+  "updatedAt": "2026-12-07T15:24:10.582Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
