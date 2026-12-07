@@ -2255,6 +2255,40 @@
           "count": 1
         }
       ]
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "bringOut": null,
+      "loss": null,
+      "netProfit": 0,
+      "officialLootValue": null,
+      "note": "",
+      "combat": {
+        "matches": 0,
+        "extractRate": null,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": [
+        {
+          "itemId": "15080050042",
+          "count": 1
+        },
+        {
+          "itemId": "15030050019",
+          "count": 1
+        },
+        {
+          "itemId": "15030050003",
+          "count": 1
+        },
+        {
+          "itemId": "15080050137",
+          "count": 1
+        }
+      ]
     }
   },
   "historicalWeeks": {
@@ -2302,7 +2336,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-07T15:24:33.989Z",
+  "updatedAt": "2026-12-07T15:27:29.886Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
