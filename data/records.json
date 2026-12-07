@@ -43,6 +43,19 @@
       "source": "手动添加",
       "desc": "玩家自定义新增的高价值藏品",
       "isCustom": true
+    },
+    {
+      "id": "custom_1796657322274",
+      "name": "三角蚌小珍珠",
+      "grade": 5,
+      "category": "自定义藏品",
+      "price": 50000,
+      "size": "1x1",
+      "pic": "",
+      "pinyin": "",
+      "source": "手动添加",
+      "desc": "玩家自定义新增的高价值藏品",
+      "isCustom": true
     }
   ],
   "dailyRecords": {
@@ -2356,7 +2369,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-07T15:28:07.933Z",
+  "updatedAt": "2026-12-07T15:28:42.274Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
