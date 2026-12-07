@@ -95,6 +95,19 @@
       "source": "手动添加",
       "desc": "玩家自定义新增的高价值藏品",
       "isCustom": true
+    },
+    {
+      "id": "custom_1796657479906",
+      "name": "高级护甲",
+      "grade": 6,
+      "category": "自定义藏品",
+      "price": 400000,
+      "size": "1x1",
+      "pic": "",
+      "pinyin": "",
+      "source": "手动添加",
+      "desc": "玩家自定义新增的高价值藏品",
+      "isCustom": true
     }
   ],
   "dailyRecords": {
@@ -2432,7 +2445,7 @@
     }
   },
   "dataVersion": 12,
-  "updatedAt": "2026-12-07T15:30:54.076Z",
+  "updatedAt": "2026-12-07T15:31:19.906Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
