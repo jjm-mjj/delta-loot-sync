@@ -2363,6 +2363,164 @@
           "count": 1
         }
       ]
+    },
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "bringOut": null,
+      "loss": null,
+      "netProfit": 0,
+      "officialLootValue": null,
+      "note": "",
+      "combat": {
+        "matches": 0,
+        "extractRate": null,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": [
+        {
+          "itemId": "15050100011",
+          "count": 1
+        },
+        {
+          "itemId": "15030050008",
+          "count": 1
+        },
+        {
+          "itemId": "15040050002",
+          "count": 1
+        },
+        {
+          "itemId": "ext_sealed_audio",
+          "count": 1
+        },
+        {
+          "itemId": "15030050001",
+          "count": 1
+        },
+        {
+          "itemId": "15080050167",
+          "count": 1
+        },
+        {
+          "itemId": "ext_gilded_card",
+          "count": 4
+        },
+        {
+          "itemId": "15080050131",
+          "count": 1
+        },
+        {
+          "itemId": "15080050014",
+          "count": 2
+        },
+        {
+          "itemId": "15080050042",
+          "count": 4
+        },
+        {
+          "itemId": "15080050069",
+          "count": 1
+        },
+        {
+          "itemId": "15080050133",
+          "count": 1
+        },
+        {
+          "itemId": "15080050071",
+          "count": 1
+        },
+        {
+          "itemId": "15080050135",
+          "count": 2
+        },
+        {
+          "itemId": "15080050138",
+          "count": 2
+        },
+        {
+          "itemId": "15080050012",
+          "count": 1
+        },
+        {
+          "itemId": "15030050003",
+          "count": 2
+        },
+        {
+          "itemId": "15080050004",
+          "count": 1
+        },
+        {
+          "itemId": "15080050090",
+          "count": 3
+        },
+        {
+          "itemId": "15060080014",
+          "count": 1
+        },
+        {
+          "itemId": "15080050093",
+          "count": 1
+        },
+        {
+          "itemId": "15070040001",
+          "count": 2
+        },
+        {
+          "itemId": "15030040003",
+          "count": 2
+        },
+        {
+          "itemId": "15080050015",
+          "count": 3
+        },
+        {
+          "itemId": "15080050165",
+          "count": 5
+        },
+        {
+          "itemId": "15080050002",
+          "count": 1
+        },
+        {
+          "itemId": "15080050168",
+          "count": 4
+        },
+        {
+          "itemId": "custom_1796741150467",
+          "count": 1
+        },
+        {
+          "itemId": "15080050162",
+          "count": 4
+        },
+        {
+          "itemId": "15080050137",
+          "count": 4
+        },
+        {
+          "itemId": "15080050163",
+          "count": 2
+        },
+        {
+          "itemId": "15080050009",
+          "count": 2
+        },
+        {
+          "itemId": "15080050140",
+          "count": 1
+        },
+        {
+          "itemId": "15080050143",
+          "count": 6
+        },
+        {
+          "itemId": "ext_relink2_brain_data",
+          "count": 1
+        }
+      ]
     }
   },
   "historicalWeeks": {
@@ -2410,7 +2568,7 @@
     }
   },
   "dataVersion": 13,
-  "updatedAt": "2026-12-08T14:45:50.467Z",
+  "updatedAt": "2026-12-08T14:49:02.722Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
