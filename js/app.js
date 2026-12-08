@@ -1507,7 +1507,11 @@
   /* =========================================================
    * 弹窗：藏品详情 / GitHub 云同步 / 历史周收益 / 自定义物品
    * =======================================================*/
-  function openModal (title, bodyHtml) {
+  function openModal (title, bodyHtml, options) {
+    var dialog = $('modalDialog')
+    if (dialog) {
+      dialog.classList.toggle('modal-wide', Boolean(options && options.wide))
+    }
     $('modalTitle').textContent = title
     $('modalBody').innerHTML = bodyHtml
     $('modalBackdrop').classList.add('open')
@@ -1516,8 +1520,160 @@
 
   function closeModal () {
     blurIfInside($('modalBackdrop'))
+    var dialog = $('modalDialog')
+    if (dialog) {
+      dialog.classList.remove('modal-wide')
+    }
     $('modalBackdrop').classList.remove('open')
     $('modalBackdrop').setAttribute('aria-hidden', 'true')
+  }
+
+  function dataUrlToBlob (dataUrl) {
+    var parts = String(dataUrl || '').split(',')
+    var mimeMatch = parts[0].match(/:(.*?);/)
+    var mime = mimeMatch ? mimeMatch[1] : 'image/png'
+    var bin = window.atob(parts[1] || '')
+    var len = bin.length
+    var u8 = new window.Uint8Array(len)
+    for (var i = 0; i < len; i++) {
+      u8[i] = bin.charCodeAt(i)
+    }
+    return new window.Blob([u8], { type: mime })
+  }
+
+  function openPosterPreviewModal (summary) {
+    var redOnly = false
+    var isActualSize = false
+    var currentResult = null
+    var renderToken = 0
+
+    var html = ''
+    html += '<div class="poster-preview-toolbar">'
+    html += '  <div class="grade-pills" id="posterModePills">'
+    html += '    <button type="button" class="pill active" data-poster-mode="all">完整藏品</button>'
+    html += '    <button type="button" class="pill" data-poster-mode="red">仅大红与房卡</button>'
+    html += '  </div>'
+    html += '  <div class="poster-preview-actions">'
+    html += '    <button type="button" class="btn-secondary btn-sm" id="btnPosterZoom" disabled>原尺寸</button>'
+    html += '    <button type="button" class="btn-secondary btn-sm" id="btnPosterCopy" disabled>复制图片</button>'
+    html += '    <button type="button" class="btn-primary btn-sm" id="btnPosterDownload" disabled>保存 PNG</button>'
+    html += '  </div>'
+    html += '</div>'
+    html += '<div class="poster-preview-stage" id="posterPreviewStage">'
+    html += '  <div class="poster-preview-loading"><span class="poster-spinner"></span><span>正在渲染高清战报长图...</span></div>'
+    html += '</div>'
+    html += '<div class="poster-preview-foot" id="posterPreviewFoot">'
+    html += '  <span>正在准备预览...</span>'
+    html += '  <span>电脑端可点「保存 PNG」或「复制图片」，手机端可长按上方预览图保存到相册</span>'
+    html += '</div>'
+
+    openModal('第 ' + summary.weekNum + ' 周战报预览', html, { wide: true })
+
+    function setActionsEnabled (enabled) {
+      if ($('btnPosterZoom')) $('btnPosterZoom').disabled = !enabled
+      if ($('btnPosterCopy')) $('btnPosterCopy').disabled = !enabled
+      if ($('btnPosterDownload')) $('btnPosterDownload').disabled = !enabled
+    }
+
+    function updateZoomState () {
+      var img = $('posterPreviewImg')
+      var btn = $('btnPosterZoom')
+      if (img) img.classList.toggle('is-actual', isActualSize)
+      if (btn) btn.textContent = isActualSize ? '适应窗口' : '原尺寸'
+    }
+
+    function renderPreview () {
+      var stage = $('posterPreviewStage')
+      var foot = $('posterPreviewFoot')
+      if (!stage) return
+      var token = ++renderToken
+      currentResult = null
+      setActionsEnabled(false)
+      stage.innerHTML = '<div class="poster-preview-loading"><span class="poster-spinner"></span><span>正在渲染高清战报长图...</span></div>'
+      if (foot) {
+        foot.firstElementChild.textContent = '正在加载藏品图标并合成图片...'
+      }
+
+      poster.renderWeekPoster(summary, { redOnly: redOnly }).then(function (res) {
+        if (token !== renderToken) return
+        var curStage = $('posterPreviewStage')
+        var curFoot = $('posterPreviewFoot')
+        if (!curStage) return
+        currentResult = res
+        curStage.innerHTML = '<img id="posterPreviewImg" class="poster-preview-img' + (isActualSize ? ' is-actual' : '') + '" src="' + res.dataUrl + '" alt="战报长图预览">'
+        var imgEl = $('posterPreviewImg')
+        if (imgEl) {
+          imgEl.onclick = function () {
+            isActualSize = !isActualSize
+            updateZoomState()
+          }
+        }
+        if (curFoot) {
+          curFoot.firstElementChild.textContent = res.width + ' × ' + res.height + ' px · 包含 ' + res.itemCount + ' 种藏品'
+        }
+        setActionsEnabled(true)
+        updateZoomState()
+      }).catch(function (err) {
+        if (token !== renderToken) return
+        console.error(err)
+        var curStage = $('posterPreviewStage')
+        if (curStage) {
+          curStage.innerHTML = '<div class="empty-box"><p>预览生成失败：' + escapeHtml((err && err.message) || '未知错误') + '</p></div>'
+        }
+      })
+    }
+
+    var modeBtns = $('modalBody').querySelectorAll('[data-poster-mode]')
+    for (var i = 0; i < modeBtns.length; i++) {
+      modeBtns[i].onclick = function () {
+        var nextRed = this.getAttribute('data-poster-mode') === 'red'
+        if (nextRed === redOnly) return
+        redOnly = nextRed
+        for (var j = 0; j < modeBtns.length; j++) {
+          modeBtns[j].classList.toggle('active', modeBtns[j] === this)
+        }
+        renderPreview()
+      }
+    }
+
+    if ($('btnPosterZoom')) {
+      $('btnPosterZoom').onclick = function () {
+        if (!currentResult) return
+        isActualSize = !isActualSize
+        updateZoomState()
+      }
+    }
+
+    if ($('btnPosterCopy')) {
+      $('btnPosterCopy').onclick = function () {
+        if (!currentResult) return
+        if (!navigator.clipboard || typeof window.ClipboardItem !== 'function') {
+          showToast('当前浏览器不支持直接复制图片，请点击「保存 PNG」或右键复制', 'error')
+          return
+        }
+        try {
+          var blob = dataUrlToBlob(currentResult.dataUrl)
+          var item = new window.ClipboardItem({ 'image/png': blob })
+          navigator.clipboard.write([item]).then(function () {
+            showToast('战报图片已复制到剪贴板，可直接粘贴发送')
+          }).catch(function () {
+            showToast('复制图片被浏览器拦截，请点击「保存 PNG」或右键复制', 'error')
+          })
+        } catch (err) {
+          showToast('当前环境不支持直接复制图片，请点击「保存 PNG」', 'error')
+        }
+      }
+    }
+
+    if ($('btnPosterDownload')) {
+      $('btnPosterDownload').onclick = function () {
+        if (!currentResult) return
+        poster.downloadPoster(currentResult.dataUrl, currentResult.filename)
+        showToast('战报长图已开始下载！')
+      }
+    }
+
+    renderPreview()
   }
 
   function openItemDetailModal (itemId, weekSummary) {
@@ -1993,18 +2149,8 @@
     $('btnSyncModal').onclick = openSyncModal
 
     $('btnExportPoster').onclick = function () {
-      var btn = this
       var summary = store.getWeekSummary(ui.selectedWeekStart || store.getInitialWeekStart())
-      btn.disabled = true
-      showToast('正在生成高清战报长图...')
-      poster.exportWeekPoster(summary).then(function () {
-        showToast('战报长图已下载！')
-      }).catch(function (err) {
-        console.error(err)
-        showToast('导出失败：' + (err.message || '未知错误'), 'error')
-      }).finally(function () {
-        btn.disabled = false
-      })
+      openPosterPreviewModal(summary)
     }
 
     // 抽屉交互

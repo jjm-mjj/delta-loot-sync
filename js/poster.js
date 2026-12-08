@@ -54,11 +54,21 @@
     ctx.closePath()
   }
 
+  function isKeycardPosterItem (item) {
+    return Boolean(item && (item.category === '钥匙房卡' || item.category === '密钥藏品'))
+  }
+
   /**
-   * 生成并下载当前周报高清 PNG 长图
+   * 渲染当前周报高清 PNG 长图并返回预览与下载数据
    */
-  function exportWeekPoster (weekSummary) {
-    var items = weekSummary.items || []
+  function renderWeekPoster (weekSummary, options) {
+    var redOnly = Boolean(options && options.redOnly)
+    var rawItems = weekSummary.items || []
+    var items = redOnly
+      ? rawItems.filter(function (row) {
+        return row.item && (Number(row.item.grade) >= 6 || isKeycardPosterItem(row.item))
+      })
+      : rawItems
     var cols = 4
     var cardW = 196
     var cardH = 166
@@ -99,13 +109,13 @@
 
     ctx.fillStyle = '#eef2f6'
     ctx.font = 'bold 28px "Noto Sans SC", sans-serif'
-    ctx.fillText('三角洲行动 · 第' + weekSummary.weekNum + '周出货全纪录', padX, 82)
+    ctx.fillText('三角洲行动 · 第' + weekSummary.weekNum + '周出货全纪录' + (redOnly ? '（大红与房卡精选）' : ''), padX, 82)
 
     ctx.fillStyle = '#8c98a8'
     ctx.font = '15px "JetBrains Mono", monospace'
     var posterSub = '统计周期  ' + weekSummary.label +
       (weekSummary.totalMatches > 0 ? ('   ·   共打 ' + weekSummary.totalMatches + ' 局') : '') +
-      '   ·   共带出 ' + weekSummary.distinctItemsCount + ' 种 / ' + weekSummary.totalItemsCount + ' 件藏品'
+      '   ·   ' + (redOnly ? ('精选 ' + items.length + ' 种大红/房卡') : ('共带出 ' + weekSummary.distinctItemsCount + ' 种 / ' + weekSummary.totalItemsCount + ' 件藏品'))
     ctx.fillText(posterSub, padX, 110)
 
     // 收益总览卡片
@@ -152,7 +162,7 @@
       if (!items.length) {
         ctx.fillStyle = '#5b6675'
         ctx.font = '15px "Noto Sans SC", sans-serif'
-        ctx.fillText('本周暂无藏品明细记录', padX, headerH + 40)
+        ctx.fillText(redOnly ? '本周暂无大红或房卡记录' : '本周暂无藏品明细记录', padX, headerH + 40)
       }
 
       for (var i = 0; i < items.length; i++) {
@@ -249,17 +259,45 @@
         : ('完整出货记录（无 TOP12 截断） · 大红共 ' + (weekSummary.redItemsCount || 0) + ' 件')
       ctx.fillText(footNote, padX, height - 28)
 
-      var url = canvas.toDataURL('image/png')
-      var link = window.document.createElement('a')
-      link.download = '三角洲_第' + weekSummary.weekNum + '周_' + weekSummary.label + '.png'
-      link.href = url
-      window.document.body.appendChild(link)
-      link.click()
-      window.document.body.removeChild(link)
+      var filename = '三角洲_第' + weekSummary.weekNum + '周_' + weekSummary.label + (redOnly ? '_大红精选' : '') + '.png'
+      return {
+        dataUrl: canvas.toDataURL('image/png'),
+        filename: filename,
+        width: width * dpr,
+        height: height * dpr,
+        cssWidth: width,
+        cssHeight: height,
+        itemCount: items.length
+      }
+    })
+  }
+
+  /**
+   * 触发浏览器下载 PNG 海报
+   */
+  function downloadPoster (dataUrl, filename) {
+    if (!dataUrl) return
+    var link = window.document.createElement('a')
+    link.download = filename || 'delta_weekly_poster.png'
+    link.href = dataUrl
+    window.document.body.appendChild(link)
+    link.click()
+    window.document.body.removeChild(link)
+  }
+
+  /**
+   * 生成并直接下载当前周报高清 PNG 长图（保留向后兼容）
+   */
+  function exportWeekPoster (weekSummary, options) {
+    return renderWeekPoster(weekSummary, options).then(function (res) {
+      downloadPoster(res.dataUrl, res.filename)
+      return res
     })
   }
 
   window.DeltaPoster = {
+    renderWeekPoster: renderWeekPoster,
+    downloadPoster: downloadPoster,
     exportWeekPoster: exportWeekPoster
   }
 })(window)
