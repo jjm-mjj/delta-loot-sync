@@ -840,6 +840,18 @@
     "priceUpdatedAt": "2026-01-10 15:19"
   },
   {
+    "id": "14060000003",
+    "name": "高级头盔维修组合",
+    "grade": 6,
+    "category": "维修道具",
+    "price": 396410,
+    "size": "2x2",
+    "pinyin": "gjtkwxzh",
+    "source": "航空箱 / 放射性储物箱 / 高价值容器",
+    "desc": "用于局内修复6级高级头盔的顶级维修组合包，共200点耐久。",
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/14060000003.png"
+  },
+  {
     "id": "15030050018",
     "name": "军用控制终端",
     "grade": 6,
