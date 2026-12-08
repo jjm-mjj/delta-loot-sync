@@ -4,125 +4,7 @@
     "playerName": "烽火干员",
     "seasonStart": "2026-08-24"
   },
-  "customItems": [
-    {
-      "id": "custom_1796657050582",
-      "name": "Relingk2.0脑机数据",
-      "grade": 5,
-      "category": "自定义藏品",
-      "price": 50000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    },
-    {
-      "id": "custom_1796657056229",
-      "name": "A计划作战书",
-      "grade": 5,
-      "category": "自定义藏品",
-      "price": 50000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    },
-    {
-      "id": "custom_1796657073989",
-      "name": "三角蚌小珍珠",
-      "grade": 5,
-      "category": "自定义藏品",
-      "price": 50000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    },
-    {
-      "id": "custom_1796657322274",
-      "name": "三角蚌小珍珠",
-      "grade": 5,
-      "category": "自定义藏品",
-      "price": 50000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    },
-    {
-      "id": "custom_1796657331422",
-      "name": "A计划作战书",
-      "grade": 5,
-      "category": "自定义藏品",
-      "price": 50000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    },
-    {
-      "id": "custom_1796657399880",
-      "name": "Relink2.0脑机实验数据",
-      "grade": 5,
-      "category": "自定义藏品",
-      "price": 50000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    },
-    {
-      "id": "custom_1796657454076",
-      "name": "小王",
-      "grade": 5,
-      "category": "自定义藏品",
-      "price": 100000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    },
-    {
-      "id": "custom_1796657479906",
-      "name": "高级护甲",
-      "grade": 6,
-      "category": "自定义藏品",
-      "price": 400000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    },
-    {
-      "id": "custom_1796657490659",
-      "name": "监狱地图3",
-      "grade": 5,
-      "category": "自定义藏品",
-      "price": 80000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    }
-  ],
+  "customItems": [],
   "dailyRecords": {
     "2026-11-23": {
       "date": "2026-11-23",
@@ -2363,11 +2245,11 @@
           "count": 1
         },
         {
-          "itemId": "15060080015",
+          "itemId": "14060000004",
           "count": 1
         },
         {
-          "itemId": "custom_1796657479906",
+          "itemId": "15060080015",
           "count": 1
         },
         {
@@ -2403,6 +2285,14 @@
           "count": 2
         },
         {
+          "itemId": "15080050150",
+          "count": 1
+        },
+        {
+          "itemId": "15080050191",
+          "count": 1
+        },
+        {
           "itemId": "15080050012",
           "count": 1
         },
@@ -2411,11 +2301,7 @@
           "count": 1
         },
         {
-          "itemId": "custom_1796657454076",
-          "count": 1
-        },
-        {
-          "itemId": "custom_1796657490659",
+          "itemId": "15209500053",
           "count": 1
         },
         {
@@ -2451,16 +2337,12 @@
           "count": 1
         },
         {
-          "itemId": "custom_1796657399880",
-          "count": 5
-        },
-        {
-          "itemId": "custom_1796657322274",
+          "itemId": "15080050143",
           "count": 2
         },
         {
-          "itemId": "custom_1796657331422",
-          "count": 1
+          "itemId": "ext_relink2_brain_data",
+          "count": 5
         },
         {
           "itemId": "15080050188",
@@ -2513,8 +2395,8 @@
       "loss": null
     }
   },
-  "dataVersion": 12,
-  "updatedAt": "2026-12-08T03:13:27.257Z",
+  "dataVersion": 13,
+  "updatedAt": "2026-12-08T05:43:07.000Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
