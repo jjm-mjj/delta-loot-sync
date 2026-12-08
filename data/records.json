@@ -4,7 +4,21 @@
     "playerName": "烽火干员",
     "seasonStart": "2026-08-24"
   },
-  "customItems": [],
+  "customItems": [
+    {
+      "id": "custom_1796741150467",
+      "name": "固体燃料",
+      "grade": 5,
+      "category": "自定义藏品",
+      "price": 60000,
+      "size": "1x1",
+      "pic": "",
+      "pinyin": "",
+      "source": "手动添加",
+      "desc": "玩家自定义新增的高价值藏品",
+      "isCustom": true
+    }
+  ],
   "dailyRecords": {
     "2026-11-23": {
       "date": "2026-11-23",
@@ -2396,7 +2410,7 @@
     }
   },
   "dataVersion": 13,
-  "updatedAt": "2026-12-08T05:43:07.000Z",
+  "updatedAt": "2026-12-08T14:45:50.467Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
