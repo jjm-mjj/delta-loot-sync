@@ -1145,12 +1145,14 @@
     }
 
     var dailyMap = state.records.dailyRecords || {}
+    var dailyKeys = Object.keys(dailyMap)
     var itemStats = {}
     var totalItems = 0
     var totalRedItems = 0
+    var totalKeycards = 0
     var totalMatches = 0
 
-    Object.keys(dailyMap).forEach(function (dateStr) {
+    dailyKeys.forEach(function (dateStr) {
       var rec = dailyMap[dateStr]
       totalMatches += getDayMatchCount(rec)
       var list = rec.items || []
@@ -1159,8 +1161,11 @@
         var qty = Number(entry.count) || 0
         if (qty <= 0) continue
         var meta = getItemById(entry.itemId)
+        var isCard = isKeycardItem(meta)
         totalItems += qty
-        if (meta.grade >= 6) {
+        if (isCard) {
+          totalKeycards += qty
+        } else if (Number(meta.grade) >= 6) {
           totalRedItems += qty
         }
         if (!itemStats[entry.itemId]) {
@@ -1179,29 +1184,61 @@
       }
     })
 
-    var topItems = Object.keys(itemStats).map(function (id) {
+    function rankCompare (a, b) {
+      if (b.count !== a.count) return b.count - a.count
+      var wDiff = getItemSortWeight(b.item) - getItemSortWeight(a.item)
+      if (wDiff !== 0) return wDiff
+      if (b.totalValue !== a.totalValue) return b.totalValue - a.totalValue
+      return String((a.item && a.item.name) || '').localeCompare(String((b.item && b.item.name) || ''), 'zh-CN')
+    }
+
+    var allRecorded = Object.keys(itemStats).map(function (id) {
       return itemStats[id]
     })
-    topItems.sort(function (a, b) {
-      if (b.count !== a.count) return b.count - a.count
-      return b.totalValue - a.totalValue
+
+    var allRedEntries = allRecorded.filter(function (entry) {
+      return !isKeycardItem(entry.item) && Number(entry.item && entry.item.grade) >= 6
+    }).sort(rankCompare)
+
+    var allKeycardEntries = allRecorded.filter(function (entry) {
+      return isKeycardItem(entry.item)
+    }).sort(rankCompare)
+
+    var allHighEntries = allRecorded.filter(function (entry) {
+      return isKeycardItem(entry.item) || Number(entry.item && entry.item.grade) >= 6
+    }).sort(rankCompare)
+
+    var catalogRedTotal = 0
+    Object.keys(state.catalogMap).forEach(function (id) {
+      var it = state.catalogMap[id]
+      if (it && Number(it.grade) >= 6 && !isKeycardItem(it)) {
+        catalogRedTotal++
+      }
     })
 
-    var mostValuable = topItems.slice().sort(function (a, b) {
-      return b.item.price - a.item.price
+    var mostValuable = allHighEntries.slice().sort(function (a, b) {
+      return (Number(b.item && b.item.price) || 0) - (Number(a.item && a.item.price) || 0)
     })[0] || null
 
     return {
       totalNetProfit: round1(totalNetProfit),
       activeWeeksCount: activeWeeksCount,
+      activeDaysCount: dailyKeys.length,
       bestWeek: bestWeek,
       totalItems: totalItems,
       totalRedItems: totalRedItems,
+      totalKeycards: totalKeycards,
       totalMatches: totalMatches,
-      distinctRecorded: topItems.length,
-      mostFrequent: topItems[0] || null,
+      distinctRecorded: allRecorded.length,
+      distinctRedRecorded: allRedEntries.length,
+      distinctKeycardRecorded: allKeycardEntries.length,
+      catalogRedTotal: catalogRedTotal,
+      mostFrequent: allHighEntries[0] || null,
       mostValuable: mostValuable,
-      topItems: topItems.slice(0, 8),
+      topRedItems: allRedEntries.slice(0, 8),
+      topKeycardItems: allKeycardEntries.slice(0, 8),
+      topHighValueItems: allHighEntries.slice(0, 8),
+      topItems: allHighEntries.slice(0, 8),
       trendWeeks: trendWeeks
     }
   }

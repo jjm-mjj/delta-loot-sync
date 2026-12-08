@@ -13,6 +13,7 @@
     weeklySearch: '',
     careerFilterGrade: '6',
     careerSearch: '',
+    careerRankTab: 'red',
     dailySubTab: 'loot',
     matchFilter: 'all',
     matchSort: 'time_desc',
@@ -1145,14 +1146,26 @@
       return true
     })
 
+    var redCollectPct = stats.catalogRedTotal > 0
+      ? Math.round((stats.distinctRedRecorded / stats.catalogRedTotal) * 100)
+      : 0
+
     var html = ''
     // KPI 栏
     html += '<div class="kpi-grid">'
     html += '  <div class="kpi-card"><span class="kpi-title">生涯累计净收益</span><span class="kpi-val val-pos">' + formatMillion(stats.totalNetProfit) + '</span><span class="kpi-sub">已统计 ' + stats.activeWeeksCount + ' 个活跃周' + (stats.totalMatches > 0 ? (' · 累计 ' + stats.totalMatches + ' 局') : '') + '</span></div>'
-    html += '  <div class="kpi-card"><span class="kpi-title">已记明细藏品总数</span><span class="kpi-val">' + stats.totalItems + ' 件</span><span class="kpi-sub">其中大红 ' + stats.totalRedItems + ' 件 · ' + stats.distinctRecorded + ' 种</span></div>'
     html += '  <div class="kpi-card"><span class="kpi-title">单周巅峰收益</span><span class="kpi-val val-pos">' + (stats.bestWeek ? formatMillion(stats.bestWeek.netProfit) : '-') + '</span><span class="kpi-sub">' + (stats.bestWeek ? ('第' + stats.bestWeek.weekNum + '周 (' + stats.bestWeek.label + ')') : '暂无') + '</span></div>'
-    html += '  <div class="kpi-card"><span class="kpi-title">出货最多藏品</span><span class="kpi-val" style="font-size:18px;">' + (stats.mostFrequent ? escapeHtml(stats.mostFrequent.item.name) : '-') + '</span><span class="kpi-sub">' + (stats.mostFrequent ? ('累计带出 x' + stats.mostFrequent.count) : '暂无明细') + '</span></div>'
+    html += '  <div class="kpi-card"><span class="kpi-title">生涯大红 / 房卡</span><span class="kpi-val"><span class="val-neg">' + stats.totalRedItems + ' 红</span> <span class="kpi-sep">·</span> <span class="val-card">' + stats.totalKeycards + ' 卡</span></span><span class="kpi-sub">' + (stats.activeDaysCount > 0 ? ('日均 ' + (Math.round((stats.totalRedItems / stats.activeDaysCount) * 10) / 10) + ' 红 · ') : '') + '共记明细 ' + stats.totalItems + ' 件</span></div>'
+    html += '  <div class="kpi-card"><span class="kpi-title">大红图鉴收集度</span><span class="kpi-val">' + stats.distinctRedRecorded + ' / ' + stats.catalogRedTotal + ' 种</span><span class="kpi-sub">已点亮 ' + redCollectPct + '% · 房卡已出 ' + stats.distinctKeycardRecorded + ' 种</span></div>'
     html += '</div>'
+
+    var rankTab = ui.careerRankTab || 'red'
+    var rankList = rankTab === 'keycard'
+      ? stats.topKeycardItems
+      : (rankTab === 'all' ? stats.topHighValueItems : stats.topRedItems)
+    var emptyRankText = rankTab === 'keycard'
+      ? '暂无房卡出货记录'
+      : (rankTab === 'all' ? '暂无大红或房卡出货记录' : '暂无大红出货记录')
 
     // 图表与排行榜
     html += '<div class="career-charts-row">'
@@ -1161,20 +1174,31 @@
     html += '    <div class="chart-wrap" id="trendChartWrap">' + renderTrendSvg(stats.trendWeeks) + '<div class="chart-tooltip" id="chartTooltip" hidden></div></div>'
     html += '  </div>'
     html += '  <div class="panel-box">'
-    html += '    <div class="section-mini-head"><h3 class="section-title" style="font-size:15px;">出货频次 TOP 8</h3></div>'
-    if (!stats.topItems.length) {
-      html += '<div class="empty-box"><p>暂无藏品明细</p></div>'
+    html += '    <div class="section-mini-head">'
+    html += '      <h3 class="section-title" style="font-size:15px;">出货频次 TOP 8</h3>'
+    html += '      <div class="grade-pills rank-pills" id="careerRankTabs">'
+    html += '        <button type="button" class="pill ' + (rankTab === 'red' ? 'active' : '') + '" data-rank-tab="red">大红</button>'
+    html += '        <button type="button" class="pill ' + (rankTab === 'keycard' ? 'active' : '') + '" data-rank-tab="keycard">房卡</button>'
+    html += '        <button type="button" class="pill ' + (rankTab === 'all' ? 'active' : '') + '" data-rank-tab="all" title="大红 + 房卡合并总榜（不含大金）">总榜</button>'
+    html += '      </div>'
+    html += '    </div>'
+    if (!rankList.length) {
+      html += '<div class="empty-box"><p>' + emptyRankText + '</p></div>'
     } else {
-      var maxCount = stats.topItems[0].count || 1
+      var maxCount = rankList[0].count || 1
       html += '<div class="top-rank-list">'
-      for (var t = 0; t < stats.topItems.length; t++) {
-        var tr = stats.topItems[t]
+      for (var t = 0; t < rankList.length; t++) {
+        var tr = rankList[t]
         var pct = Math.max(8, Math.round((tr.count / maxCount) * 100))
-        html += '<div class="top-rank-row">'
+        var isCardRow = store.isKeycardItem(tr.item)
+        var barCls = isCardRow ? 'bar-card' : 'bar-red'
+        var countColor = isCardRow ? '#c084fc' : 'var(--accent-red)'
+        var tagText = isCardRow ? '房卡' : (tr.item.size || '1x1')
+        html += '<div class="top-rank-row clickable" data-rank-item="' + escapeHtml(tr.itemId) + '" role="button" tabindex="0">'
         html += '  <div class="top-rank-thumb">' + renderItemImg(tr.item) + '</div>'
         html += '  <div class="top-rank-main">'
-        html += '    <div class="top-rank-label"><span>' + escapeHtml(tr.item.name) + '</span><span class="mono" style="color:var(--accent-green);">x' + tr.count + '</span></div>'
-        html += '    <div class="top-rank-bar-bg"><div class="top-rank-bar-fill" style="width:' + pct + '%"></div></div>'
+        html += '    <div class="top-rank-label"><span class="top-rank-name-wrap"><span class="top-rank-name">' + escapeHtml(tr.item.name) + '</span><span class="top-rank-tag' + (isCardRow ? ' is-card' : '') + '">' + escapeHtml(tagText) + '</span></span><span class="mono" style="color:' + countColor + '; font-weight:600;">x' + tr.count + '</span></div>'
+        html += '    <div class="top-rank-bar-bg"><div class="top-rank-bar-fill ' + barCls + '" style="width:' + pct + '%"></div></div>'
         html += '  </div>'
         html += '</div>'
       }
@@ -1282,6 +1306,21 @@
     if ($('btnCareerPriceEditor')) {
       $('btnCareerPriceEditor').onclick = function () {
         openPriceEditorModal(null)
+      }
+    }
+
+    var rankTabBtns = container.querySelectorAll('#careerRankTabs [data-rank-tab]')
+    for (var rt = 0; rt < rankTabBtns.length; rt++) {
+      rankTabBtns[rt].onclick = function () {
+        ui.careerRankTab = this.getAttribute('data-rank-tab') || 'red'
+        renderCareerView()
+      }
+    }
+
+    var rankRows = container.querySelectorAll('[data-rank-item]')
+    for (var rr = 0; rr < rankRows.length; rr++) {
+      rankRows[rr].onclick = function () {
+        openItemDetailModal(this.getAttribute('data-rank-item'), null)
       }
     }
 
