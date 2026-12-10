@@ -2534,6 +2534,92 @@
           "count": 1
         }
       ]
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "bringOut": null,
+      "loss": null,
+      "netProfit": 0,
+      "officialLootValue": null,
+      "note": "已录 3 局手机截图（3局行动收获合计 5.33M，待补当日官方日报财务）",
+      "combat": {
+        "matches": 3,
+        "extractRate": 67,
+        "kills": 0,
+        "assists": 0,
+        "operator": "",
+        "weapon": ""
+      },
+      "items": [
+        {
+          "itemId": "15050400010",
+          "count": 1
+        },
+        {
+          "itemId": "15080050010",
+          "count": 1
+        },
+        {
+          "itemId": "custom_1796919671722",
+          "count": 1
+        },
+        {
+          "itemId": "15070040003",
+          "count": 2
+        },
+        {
+          "itemId": "15070050001",
+          "count": 1
+        },
+        {
+          "itemId": "15080050169",
+          "count": 1
+        },
+        {
+          "itemId": "15080050089",
+          "count": 1
+        },
+        {
+          "itemId": "15080050138",
+          "count": 1
+        },
+        {
+          "itemId": "15080050132",
+          "count": 1
+        },
+        {
+          "itemId": "15080050090",
+          "count": 3
+        },
+        {
+          "itemId": "15070040001",
+          "count": 1
+        },
+        {
+          "itemId": "15030040003",
+          "count": 2
+        },
+        {
+          "itemId": "15080050015",
+          "count": 1
+        },
+        {
+          "itemId": "15080050168",
+          "count": 3
+        },
+        {
+          "itemId": "15080050115",
+          "count": 1
+        },
+        {
+          "itemId": "15080050009",
+          "count": 2
+        },
+        {
+          "itemId": "15080050140",
+          "count": 1
+        }
+      ]
     }
   },
   "historicalWeeks": {
@@ -2581,7 +2667,7 @@
     }
   },
   "dataVersion": 13,
-  "updatedAt": "2026-12-10T16:21:11.722Z",
+  "updatedAt": "2026-12-10T16:26:03.485Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
