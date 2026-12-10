@@ -17,6 +17,19 @@
       "source": "手动添加",
       "desc": "玩家自定义新增的高价值藏品",
       "isCustom": true
+    },
+    {
+      "id": "custom_1796919671722",
+      "name": "反应堆冷却核心",
+      "grade": 6,
+      "category": "自定义藏品",
+      "price": 2000000,
+      "size": "1x1",
+      "pic": "",
+      "pinyin": "",
+      "source": "手动添加",
+      "desc": "玩家自定义新增的高价值藏品",
+      "isCustom": true
     }
   ],
   "dailyRecords": {
@@ -2568,7 +2581,7 @@
     }
   },
   "dataVersion": 13,
-  "updatedAt": "2026-12-08T14:49:02.722Z",
+  "updatedAt": "2026-12-10T16:21:11.722Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
