@@ -2543,7 +2543,7 @@
       "officialLootValue": null,
       "note": "已录 3 局手机截图（3局行动收获合计 5.33M，待补当日官方日报财务）",
       "combat": {
-        "matches": 3,
+        "matches": 5,
         "extractRate": 67,
         "kills": 0,
         "assists": 0,
@@ -2667,7 +2667,7 @@
     }
   },
   "dataVersion": 13,
-  "updatedAt": "2026-12-10T16:26:03.485Z",
+  "updatedAt": "2026-12-10T16:26:11.633Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,
