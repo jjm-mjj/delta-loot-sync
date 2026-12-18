@@ -4,34 +4,7 @@
     "playerName": "烽火干员",
     "seasonStart": "2026-08-24"
   },
-  "customItems": [
-    {
-      "id": "custom_1796741150467",
-      "name": "固体燃料",
-      "grade": 5,
-      "category": "自定义藏品",
-      "price": 60000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    },
-    {
-      "id": "custom_1796919671722",
-      "name": "反应堆冷却核心",
-      "grade": 6,
-      "category": "自定义藏品",
-      "price": 2000000,
-      "size": "1x1",
-      "pic": "",
-      "pinyin": "",
-      "source": "手动添加",
-      "desc": "玩家自定义新增的高价值藏品",
-      "isCustom": true
-    }
-  ],
+  "customItems": [],
   "dailyRecords": {
     "2026-11-23": {
       "date": "2026-11-23",
@@ -2502,7 +2475,7 @@
           "count": 4
         },
         {
-          "itemId": "custom_1796741150467",
+          "itemId": "15080050101",
           "count": 1
         },
         {
@@ -2560,7 +2533,7 @@
           "count": 1
         },
         {
-          "itemId": "custom_1796919671722",
+          "itemId": "15080050221",
           "count": 1
         },
         {
@@ -2666,8 +2639,8 @@
       "loss": null
     }
   },
-  "dataVersion": 13,
-  "updatedAt": "2026-12-10T16:26:11.633Z",
+  "dataVersion": 14,
+  "updatedAt": "2026-12-18T07:47:29.032Z",
   "priceOverrides": {},
   "customSortRank": {
     "15030050018": 60320,

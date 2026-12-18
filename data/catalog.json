@@ -444,6 +444,18 @@
     "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15200000137.png"
   },
   {
+    "id": "15080050221",
+    "name": "反应堆冷却核心",
+    "grade": 6,
+    "category": "能源燃料",
+    "price": 2000000,
+    "size": "3x3",
+    "pinyin": "fydlqhx",
+    "source": "核电站 / 核心区高价值容器",
+    "desc": "工业级反应堆冷却核心，锆合金壳体内部填充固态中子吸收材料，用于导出堆芯运行热量。",
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050221.png"
+  },
+  {
     "id": "15050400005",
     "name": "老浴场贵宾室",
     "grade": 6,
@@ -1806,6 +1818,18 @@
     "source": "",
     "desc": "哈夫克优秀雇员的象征，领受它的人直到生命最后一刻都将其置于身旁……",
     "priceUpdatedAt": "2026-01-10 15:19"
+  },
+  {
+    "id": "15080050101",
+    "name": "固体燃料",
+    "grade": 5,
+    "category": "能源燃料",
+    "price": 68000,
+    "size": "1x1",
+    "pinyin": "gtrl",
+    "source": "零号大坝 / 航天基地工业区",
+    "desc": "固态可燃物，非清洁能源，注意燃烧时产生的灰分对环境造成的污染。",
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050101.png"
   },
   {
     "id": "15070040001",
