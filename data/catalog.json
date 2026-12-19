@@ -1824,12 +1824,13 @@
     "name": "固体燃料",
     "grade": 5,
     "category": "能源燃料",
-    "price": 68000,
+    "price": 68903,
     "size": "1x1",
     "pinyin": "gtrl",
     "source": "零号大坝 / 航天基地工业区",
     "desc": "固态可燃物，非清洁能源，注意燃烧时产生的灰分对环境造成的污染。",
-    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050101.png"
+    "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15080050101.png",
+    "priceUpdatedAt": "2026-01-10 15:19"
   },
   {
     "id": "15070040001",
